@@ -9,9 +9,13 @@ Para cada tema (claro e escuro) roda uma simulação completa e salva:
     python ferramentas/gera_prints.py [pasta_saida]
 """
 
+import os
 import sys
 from pathlib import Path
 
+# desenha fora da tela: nenhum clique/tecla do usuário interfere nos prints
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+os.environ.setdefault("QT_QPA_FONTDIR", os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts"))
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 
