@@ -1,0 +1,1014 @@
+\documentclass[11pt,a4paper]{article}
+% ---------------------------------------------------------------------------
+\usepackage{mathpazo}
+\usepackage[no-math]{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\IfFontExistsTF{Inter}{\setsansfont{Inter}[Scale=0.92]}{\setsansfont{TeX Gyre Heros}[Scale=0.92]}
+\usepackage{amsmath,amssymb}
+\usepackage{babel}
+\babelprovide[main,import]{brazilian}
+\emergencystretch=1.5em
+\usepackage[a4paper,top=2.5cm,bottom=2.4cm,left=2.6cm,right=2.4cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,multirow,array,float}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\captionsetup{font={small,sf},labelfont={bf},labelsep=period,justification=raggedright,singlelinecheck=false}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{azul}{HTML}{1F4E79}
+\definecolor{cinza}{HTML}{666666}
+\definecolor{fundo}{HTML}{F3F6FA}
+\titleformat{\section}{\sffamily\Large\bfseries\color{azul}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{azul}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{cinza} Otimização energética e despacho de uma CAG}
+\fancyhead[R]{\sffamily\footnotesize\color{cinza} Física Geral II -- UNIFESSPA}
+\fancyfoot[C]{\sffamily\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+% Algoritmos em português
+\floatname{algorithm}{Algoritmo}
+\renewcommand{\listalgorithmname}{Lista de algoritmos}
+\algrenewcommand\algorithmicwhile{\textbf{enquanto}}
+\algrenewcommand\algorithmicdo{\textbf{faça}}
+\algrenewcommand\algorithmicif{\textbf{se}}
+\algrenewcommand\algorithmicthen{\textbf{então}}
+\algrenewcommand\algorithmicelse{\textbf{senão}}
+\algrenewcommand\algorithmicend{\textbf{fim}}
+\algrenewcommand\algorithmicfor{\textbf{para}}
+\algrenewcommand\algorithmicreturn{\textbf{retorne}}
+\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+\algrenewcommand\algorithmicensure{\textbf{Saída:}}
+\algrenewtext{EndWhile}{\textbf{fim enquanto}}
+\algrenewtext{EndIf}{\textbf{fim se}}
+\algrenewtext{EndFor}{\textbf{fim para}}
+\algnewcommand\algorithmicelsif{\textbf{senão se}}
+\algrenewtext{ElsIf}[1]{\algorithmicelsif\ #1\ \algorithmicthen}
+\algrenewcommand{\algorithmiccomment}[1]{\hfill$\triangleright$ #1}
+\newcommand{\PLR}{\mathrm{PLR}}
+\newcommand{\COP}{\mathrm{COP}}
+\newcommand{\Rs}{R\$}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\hyphenation{ab-so-luta aci-o-na-mento acom-pa-nha aco-pla aco-plam acres-centa acu-mu-lada acu-mu-la-das acu-mu-lado adap-ta-tivo adap-ta-ti-vos adap-tive ade-quada adi-ci-o-nal ad-mite ado-tada ado-ta-das agre-ga-ções ajus-tada ajus-tado ajus-tando ajus-tes ajus-tou ale-a-tó-rias ale-gre al-go-ri-thm al-go-ri-thmic al-go-ri-thms al-go-ritmo ali-vi-ada ali-vi-ando al-tera al-te-rou am-bi-ente ana-lisa an-te-rior anu-ais aná-lise apa-re-cem ape-nas apli-cada apli-ca-das apli-cado apli-cando ap-pli-ca-ti-ons apre-senta apro-xi-ma-da-mente apên-dice apên-di-ces ar-gu-mento as-si-mé-tri-cas as-sume aten-der aten-dida atra-vés atri-bu-indo atri-bu-ída au-menta au-men-ta-ria au-mento au-to-cor-re-la-ci-o-na-dos au-to-cor-re-la-ção au-to-ma-ti-ca-mente au-to-ma-ção ava-li-ada ava-li-a-das ava-li-ado ava-liar ava-li-a-ção bai-xas bai-xís-sima ba-lanco ba-lanço ba-se-a-das ba-se-line ba-se-li-nes bell-man be-ne-fí-cio bi-ná-rias bis-se-ção bom-bas brus-ca-mente cal-cu-lada cal-cu-la-das cal-cu-la-dos cal-cu-lar cal-cule ca-ma-das ca-mi-nho cam-pus ca-pa-ci-dade ca-pa-ci-da-des ca-pa-zes cap-tu-ram ca-ract ca-rac-te-ri-za-ção car-gas car-not ca-rá-ter cen-ter cen-trais cen-tral cen-trí-fu-gos cen-tróide ce-ná-rio cer-tas che-ga-ria chil-ler chil-lers ci-cla-gem cla-ras cla-ridge clau-sius cli-ma-ti-za-ção clás-si-cos co-brança co-di-fi-ca-das co-e-fi-ci-ente co-e-fi-ci-en-tes co-in-ci-dem co-lado col-che-tes co-loca co-lo-cam co-lo-car co-lo-que co-lo-rida com-bina com-bi-na-dos com-bi-na-ção com-bi-na-ções com-bos co-men-tá-rios com-pa-rado com-pa-rar com-pa-ra-tiva com-pa-ra-ti-vos com-pa-ra-ção com-ple-menta com-ple-men-ta-res com-pleto com-pres-sor com-pres-so-res com-pres-são com-pro-misso com-pro-var com-pro-va-ção com-pu-ta-dor com-pu-ta-ti-o-nal com-pu-ta-ção com-pu-ter com-pu-ting con-cei-tos con-cen-tra con-clu-sões con-cor-dam con-creta con-den-sa-dor con-den-sa-ção con-di-ção con-di-ções con-fe-rence con-fi-a-bi-li-dade con-fi-ança con-fir-mando con-forme co-nhe-cer con-junto con-se-quên-cia con-si-dera con-si-de-rada con-si-de-rado con-sis-tên-cia con-so-li-dar con-some cons-tru-ção con-sul-tada con-su-mi-ria con-sumo con-ta-do-res con-tam con-tra con-trai con-tra-ção con-trole con-tro-les con-trá-rio con-tí-nua con-tí-nuas con-tí-nuo con-ve-ni-ente con-vexa con-ve-xi-dade cor-re-la-ci-ona cor-re-la-ção cor-rente cor-rige cor-ri-gindo cres-cendo cri-tica cri-té-rio cri-té-rios crí-tica cur-vas cus-tos có-digo côn-cava côn-ca-vas de-ci-dir de-ci-são de-ci-sões de-com-posto de-cor-rem de-fi-niu de-ge-ne-rado de-ge-ne-ra-ção de-gra-dado de-gra-da-ção de-grau de-mais de-mand de-manda de-mons-trar den-tro de-pende de-pen-dem de-pen-dên-cias de-pois de-ri-va-das de-ri-vá-vel de-sa-pa-rece des-crito des-cri-ção de-sem-pate de-sem-pe-nho des-gaste des-li-ga-das des-li-gado des-li-gar des-lo-car des-pa-cho des-ta-cado des-trui-ção de-ter-mi-nam de-ter-mi-na-ção de-ter-mi-nís-tico de-zem-bro di-fe-ren-tes di-fe-rença di-fe-ren-ças di-lui-ria di-men-são di-mi-nui di-nâ-mica di-reta di-re-ção dis-creta dis-creto dis-cu-tida dis-si-pada dis-tri-bui di-vi-dida di-vi-dido di-vi-dir di-vi-são di-vi-sões diá-ria diá-rias diá-rio diá-rios do-cente do-cu-ment dur-bin dy-na-mic eco-no-me-tric eco-no-mia eco-no-mias eco-no-miza eco-no-mi-zar efei-tos ef-fi-ci-ency efi-ci-ente efi-ci-en-tes efi-ciên-cia efi-ciên-cias ele-vando eli-mi-na-ção elé-trica elé-trico en-co-lhe en-co-lhi-mento en-con-tra ener-gia ener-gé-tica ener-gé-tico en-ge-nha-ria en-ge-nha-rias en-quanto en-trada en-trar en-tro-pia enu-me-rate enun-ci-ado en-vol-tó-ria en-xerga equa-tion equi-pa-men-tos equi-va-lente es-co-a-mento es-co-lhe es-co-lher es-paço es-pe-rada es-pe-rado es-ta-ci-o-ná-rio es-tado es-ta-dos es-ta-tís-tica es-teve es-tilo es-ti-mada es-ti-ma-tiva es-tran-gula es-tran-gu-la-mento es-tra-té-gia es-tra-té-gias es-tri-ta-mente es-tru-tura es-tru-tu-ral es-tá-vel eva-po-ra-dor eva-po-ra-ção evi-den-ciar evi-dên-cia evi-tada evi-tando exa-mi-na-dos exa-ta-mente exaus-tiva ex-cede exe-cu-tar exe-cute exe-cu-ção exer-gia exi-gem exi-giu ex-pande ex-pan-são ex-plica ex-plora ex-plí-ci-tas ex-por-ta-ção ex-po-si-ção ex-pos-tos ex-pres-são ex-terna ex-tra-po-la-ção fa-bri-can-tes fai-xas fa-vo-rá-vel fe-de-ral fi-gura fi-gu-ras fi-gure fi-nan-ceira fi-si-ca-mente for-mas for-mato for-mu-la-ção for-nece for-ne-ci-das for-ne-cido for-te-mente for-çada for-çar fron-teira fun-ci-ona func-tion fun-da-men-tal fun-da-men-tos fun-ção fá-brica fí-sica fór-mula fór-mu-las ga-rante ga-the-red ga-veta ge-lada ge-ne-bra ge-o-ciên-cias ge-rada ges-tão glo-bal gra-di-en-tes gran-des gra-vi-ta-ção grá-fi-cos guar-dada gui-de-line gu-losa gu-loso hal-li-day hi-po-té-tico hi-pó-tese hi-pó-te-ses ho-ri-zonte ho-rá-ria ho-rá-rio ho-rá-rios igua-lando igua-lar igual-dade igua-li-tá-ria igual-mente ilus-tra-ti-vas im-pe-dir im-plan-tada im-ple-men-tado im-ple-men-ting im-plí-cita im-por-tante im-posto in-cer-teza in-cli-na-ção in-cluir in-cor-po-rada in-crus-ta-ção in-de-pende in-de-pen-den-tes in-dica in-di-cado in-di-ca-dor in-di-ca-do-res in-di-ca-tors in-dis-pen-sá-veis in-dus-trial ines-pe-ra-das in-fe-rior in-fe-rên-cia in-fle-xão in-fluên-cia in-forma in-forme in-gê-nua ini-cial ini-ci-ando ins-ta-bi-li-dade ins-ta-lada ins-ta-la-ção ins-tale ins-tall ins-ti-tuto in-te-gral-mente in-teira in-ten-si-dade in-ter-cepto in-te-rior in-terna in-ter-na-ci-o-nal in-ter-pre-ta-ção in-ter-tra-va-mento in-verno in-ves-ti-mento ir-re-ver-si-bi-li-da-des ir-re-ver-sí-vel iso-lada iso-la-da-mente ite-mize ite-ra-ção ja-neiro jour-nal jun-tas jus-ta-mente ka-rush la-grange la-tente left-mar-gin lei-tura lem-bra li-be-ra-ção li-gada li-ga-das li-gado li-ga-dos li-gei-ra-mente li-miar li-mi-a-res li-mi-ta-ria li-mi-ta-ção li-mite li-mi-tes li-near li-nhas li-vres lo-cais ló-gica ló-gi-cas mai-o-res ma-na-ge-ment man-tendo man-tém ma-nu-ten-ção ma-rabá mar-gem mar-gi-nais mar-gi-nal mas-cara ma-te-má-tica mat-plo-tlib ma-trí-cula me-a-su-red me-a-su-re-ment me-a-su-ring me-câ-nico me-di-ana me-dida me-dido me-di-do-res me-di-ção me-lhor me-lhora me-lho-res me-lho-ria men-sais men-sal mes-mas me-thod me-thods me-to-do-lo-gia mi-lis-se-gun-dos mi-ni-miza mi-ni-mi-za-tion mi-ni-mize mi-nu-tos mo-de-la-gem mo-de-ling mo-delo mo-de-los mo-dels mo-de-rada mo-du-la-ção mo-raes mos-tra mul-ti-pli-ca-dor má-quina má-qui-nas má-xima má-ximo mé-todo mí-nima mí-nimo mí-ni-mos mó-dulo na-ture ne-ga-tivo nel-der nel-der-mead ne-nhum ne-nhuma no-mi-nal nor-ma-li-zada nor-ma-li-zado nor-ma-li-za-ção no-tá-veis no-va-mente nu-me-ra-das nu-mé-rica nú-mero nú-me-ros obri-ga-to-ri-a-mente obri-ga-tó-ria obri-ga-tó-rias ob-ser-vada ob-tida ob-tido ope-ra-ci-o-nais ope-ra-ci-o-nal ope-ram ope-rando ope-rar ope-ra-ção op-ti-mi-za-tion op-ti-mize op-ções or-de-na-ção or-dene or-di-ná-rios or-ga-ni-zado or-ga-ni-za-tion ori-en-tada ori-en-ta-ções or-ça-mento os-cila oti-mis-tas oti-miza oti-mi-zada oti-mi-za-dor oti-mi-zar oti-mi-za-ção oti-mi-za-ções pa-drão pa-la-vras pa-lhe-tas pan-das pa-ra-lelo pa-ra-me-ters par-cela par-cial pa-re-ci-dos par-tes par-tida par-ti-das par-tir pa-rá-bo-las pa-râ-me-tros pas-sam pas-sos pas-sou pa-ta-ma-res pe-na-li-dade pe-na-li-zam pe-queno per-cen-tual per-corre per-das per-fil per-for-mance pe-ri-o-di-ca-mente perk-told per-ma-nente per-mite per-mi-ti-das per-mi-tindo pe-rí-odo pla-ne-jado pla-ne-ja-mento pla-ni-lha po-de-ria pon-de-rado pon-tos por-que por-tanto pos-sí-veis po-tên-cia po-tên-cias pou-cas pra-ti-ca-mente pre-cisa pre-de-ces-sor pre-de-ces-so-res preen-che pre-mis-sas pre-ser-vando pre-ven-tiva pre-ver pre-vi-sor pre-vista pre-visto pre-vi-são pri-meira pri-meiro prin-ce-ton prin-ci-pal pri-o-riza pri-o-ri-zando pri-o-ri-za-rem pro-blema pro-ble-mas pro-cee-dings pro-cesso pro-du-tivo pro-duto pro-du-zida pro-du-ção pro-grama pro-gra-ma-ção pro-gram-ming proi-bida pro-mis-sora pro-por-ci-o-nal pro-por-ci-o-nal-mente pro-tege pro-te-ção pro-to-colo pró-pria pró-xi-mos py-thon qua-dra-dos qua-dro qua-li-dade qual-quer quan-tas quan-tos qua-tro que-das quen-tes qui-nas ra-zões re-a-jus-tes re-a-li-zar re-cal-cu-lada re-ca-li-brar re-cebe re-ce-ber re-co-men-da-ção re-co-men-da-ções re-cons-trua re-cons-tru-ído re-cur-são re-du-zem re-du-ção rees-crito re-fe-rên-cia re-fe-rên-cias re-fina re-fle-tido re-fle-xão re-fri-ge-ra-dor re-fri-ge-rante re-fri-ge-ra-ção re-gime re-gi-mes re-gião re-gras re-gres-sion re-gres-são re-gres-sões re-jei-tado re-la-tiva re-la-tó-rio re-laxá re-la-ção re-le-vante ren-di-mento re-paro re-parte re-pre-sen-tam re-pro-duz re-qui-si-tos re-se-arch res-fri-a-mento res-nick re-solve res-pei-tando res-ponde res-tante res-tan-tes res-tri-ção res-tri-ções re-sulta re-sul-tado re-sul-ta-dos re-sumo re-sí-duos re-tira re-ti-rada re-ti-rado re-ti-ra-dos re-ti-rar re-vela re-ver-sí-vel ris-cos ri-vi-ere ro-busta ro-ta-ção rá-pido sa-tu-rado sa-tu-ra-ção sa-vings sa-zo-nal sa-zo-na-li-dade sci-ence sci-en-ti-fic se-a-bold sec-tion seg-mento se-guindo se-guinte se-guir se-gunda se-le-ção se-mana se-ma-nal se-me-lhante sem-pre sen-si-bi-li-dade sen-sí-vel sen-tido se-pa-rar se-quen-cial se-quên-cia ser-vem se-ções sig-ni-fi-ca-ti-vos sim-plex si-mu-la-das si-mu-la-dor si-mu-lando si-mu-la-ção si-mu-lou si-na-liza sis-tema sis-te-mas so-lu-ção so-ma-das sor-te-a-dos so-zi-nho sta-tis-ti-cal stats-mo-dels sto-dola su-bes-ti-mada su-deste su-pera su-per-fí-cie su-pe-rior su-per-vi-são su-per-vi-só-rio sys-tems ta-bela ta-bu-lar ta-bu-larx tam-bém tan-que ta-rifa ta-ri-fas ta-ri-fá-ria ta-ri-fá-rios tem-pe-ra-tura tem-pe-ra-tu-ras ter-mo-a-cu-mu-la-ção ter-mo-di-nâ-mica ter-mo-di-nâ-mi-cas ter-mo-di-nâ-mico ter-mo-di-nâ-mi-cos tes-tada ti-tle-page to-le-rân-cia to-ne-lada tor-res to-tais to-ta-li-dade tra-ba-lhar tra-ba-lho tra-ce-jada tra-duz tran-si-tó-rio tran-si-ção tran-si-ções tra-ria tra-tado tra-ta-mento tra-vada tra-va-das tra-zem tre-cho tri-ân-gulo tro-ca-do-res téc-ni-cas téc-nico tér-mica tí-pico tí-pi-cos un-cer-tainty uni-fesspa uni-ver-si-dade uni-ver-sity usa-das usu-ais va-li-da-ção va-lo-res va-lu-a-tion va-ri-ante va-ri-an-tes va-ri-a-ções va-ri-á-veis va-riân-cia va-zões ve-ri-fica ve-ri-fi-ca-ção ve-ri-fi-cá-vel ver-ti-cais vi-a-bi-li-dade vi-o-lam vi-o-lar vi-o-la-ção vir-ta-nen vi-á-veis vi-á-vel vo-lume vál-vula vér-tice vér-ti-ces wat-son ze-ra-dos çen-gel ín-greme óti-mos úl-tima úl-timo}
+% =========================================================================== CAPA
+\begin{titlepage}
+\sffamily
+\begin{center}
+{\large\bfseries UNIVERSIDADE FEDERAL DO SUL E SUDESTE DO PARÁ -- UNIFESSPA}\\[2pt]
+{\normalsize Instituto de Geociências e Engenharias (IGE) -- Campus II}\\[2pt]
+{\normalsize Engenharia da Computação \;·\; Física Geral II}
+\vspace{4.2cm}
+
+{\color{azul}\rule{\linewidth}{1.2pt}}\\[10pt]
+{\LARGE\bfseries Otimização Energética e Despacho de uma\\[4pt] Central de Água Gelada (CAG)}\\[10pt]
+{\large Relatório Técnico de Engenharia -- Trabalho Final}\\[4pt]
+{\color{azul}\rule{\linewidth}{1.2pt}}
+
+\vspace{2.6cm}
+\begin{tabular}{rl}
+\textbf{Equipe:} & [Nome completo -- matrícula]\\
+ & [Nome completo -- matrícula]\\
+ & [Nome completo -- matrícula]\\
+ & [Nome completo -- matrícula]\\[8pt]
+\textbf{Docente:} & Prof. Me. Hugo Riviere Silva Moraes
+\end{tabular}
+
+\vfill
+Marabá -- PA\\
+Dezembro de 2026
+\end{center}
+\end{titlepage}
+
+% =========================================================================== RESUMO
+\section*{Resumo}
+\addcontentsline{toc}{section}{Resumo}
+Este relatório analisa a operação anual (8.760 h) de uma Central de Água Gelada com três chillers de
+300, 500 e 700~TR e propõe uma estratégia de despacho ótima. A partir da 1ª Lei da Termodinâmica
+($\dot W_{el}=\dot Q_L/\COP$) e das curvas $\COP\times\PLR$ dos fabricantes, foram simuladas quatro
+lógicas de controle -- Sequencial (linha de base atual), Igualitária, Proporcional à capacidade e
+Otimizada -- todas respeitando as restrições obrigatórias de carga parcial mínima ($\PLR\geq 20\,\%$) e de
+no máximo duas partidas por dia por chiller. A estratégia otimizada combina o método de Nelder--Mead com
+parâmetros adaptativos (Gao \& Han, 2012), que reparte a carga entre as máquinas ligadas, com
+programação dinâmica, que escolhe hora a hora quais máquinas ligar sem violar o limite de partidas.
+Frente à operação Sequencial (3.892,5~MWh/ano; \Rs~2.784.630/ano), a estratégia otimizada consome
+3.412,5~MWh/ano, uma economia de 479,9~MWh/ano (12,3\,\%) e de \Rs~336.556/ano (12,1\,\%), sem troca de
+equipamentos. O COP médio do sistema sobe de 5,50 para 6,28. A linha de base energética
+(ISO~50001/IPMVP), ajustada por regressão OLS em função da temperatura externa e da produção, apresenta
+$R^2=0,9828$ e CV(RMSE) de 4,08\,\%, permitindo comprovar a economia de forma normalizada
+(479,9~MWh $\pm$ 1,2\,\% a 95\,\%). A solução é robusta: com tarifa 10\,\% maior a economia chega a
+\Rs~370.212/ano, e com o COP do Chiller~1 degradado em 10\,\% ela cresce para \Rs~471.064/ano.
+
+\smallskip
+\noindent\textbf{Palavras-chave:} chiller; coeficiente de performance; despacho ótimo; Nelder--Mead;
+programação dinâmica; ISO~50001; IPMVP.
+
+\newpage
+\tableofcontents
+\newpage
+
+% =========================================================================== SEÇÃO 1
+\section{Caracterização da CAG, premissas termodinâmicas e modelagem matemática}
+
+\subsection{Descrição do sistema e dos dados}
+A CAG atende à climatização e ao resfriamento de processo da planta com três chillers de compressão de
+vapor ligados em paralelo, de capacidades e eficiências diferentes (Tabela~\ref{tab:chillers}). A
+capacidade instalada é de 1.500~TR (5.275,3~kWt; 1~TR $=3{,}51685$~kWt).
+
+\begin{table}[H]
+\centering\small
+\caption{Chillers da CAG: capacidade, coeficientes da curva $\COP(\PLR)=a\,\PLR^2+b\,\PLR+c$ e pontos
+notáveis. $\eta_{II}$ é a eficiência de 2ª Lei no ponto ótimo para $\COP_{Carnot}=7,95$ (ver
+Seção~\ref{sec:termo}).}
+\label{tab:chillers}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Chiller & TR & kWt & $a$ & $b$ & $c$ & $\PLR^{*}$ (\%) & $\COP_{max}$ & $\COP(20\%)$ & $\COP(100\%)$ & $\eta_{II}$\\
+\midrule
+Chiller 1 & 300 & 1.055,1 & $-3{,}2$ & $4{,}8$ & $3{,}6$ & 75,0 & 5,400 & 4,432 & 5,200 & 0,68 \\
+Chiller 2 & 500 & 1.758,4 & $-3{,}8$ & $5{,}9$ & $3{,}7$ & 77,6 & 5,990 & 4,728 & 5,800 & 0,75 \\
+Chiller 3 & 700 & 2.461,8 & $-4{,}2$ & $6{,}7$ & $3{,}8$ & 79,8 & 6,472 & 4,972 & 6,300 & 0,81 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Os dados horários do ano (planilha do docente) trazem a carga térmica, a temperatura externa e a
+produção industrial. A carga média é de 2.446~kWt (46,4\,\% da capacidade instalada), com mínimo
+de 571~kWt e máximo de 4.265~kWt (80,8\,\%); a energia térmica retirada no ano é de
+21.427~MWh$_t$. A temperatura externa varia de 11,2 a 38,8~°C (média 25,0~°C) e a produção, de
+20,0 a 116,4~t/h (média 71,8~t/h). A carga correlaciona-se fortemente com a produção
+($r=0,86$) e com a temperatura ($r=0,79$), enquanto as duas variáveis independentes têm correlação
+moderada entre si ($r=0,38$) -- condição favorável para a regressão da Seção~\ref{sec:baseline}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig01_caracterizacao.png}
+\caption{(a) Mapa de calor da carga térmica (dia do ano $\times$ hora): o turno produtivo vai das 7h às
+23h, os fins de semana aparecem como faixas claras e a carga é maior no verão (jan--mar, nov--dez).
+(b) Carga em função da produção, colorida pela temperatura externa: três regimes de produção e,
+dentro de cada um, a carga crescendo com a temperatura.}
+\label{fig:caract}
+\end{figure}
+
+A comparação da carga com as capacidades revela o espaço de decisão do despacho: a carga supera a
+capacidade do Chiller~1 em 8.466~h e a do Chiller~3 (o maior) em 4.398~h (50,2\,\% do ano),
+mas as três máquinas juntas só são indispensáveis em 1~h do ano (carga acima de $Q_2+Q_3=4.220$~kWt).
+Ou seja, na quase totalidade do tempo há mais de uma combinação de máquinas capaz de atender à carga, e
+escolher \emph{quais} ligar é tão importante quanto decidir \emph{quanto} cada uma assume.
+
+A estrutura tarifária é horo-sazonal: horário de ponta (dias úteis, 18h--21h; 783~h/ano) a
+\Rs~1,45/kWh e fora de ponta a \Rs~0,62/kWh -- a energia na ponta custa 2,34 vezes mais.
+
+\subsection{Fundamentos termodinâmicos}
+\label{sec:termo}
+Cada chiller opera um ciclo de refrigeração por compressão de vapor: no evaporador o refrigerante
+retira o calor $\dot Q_L$ da água gelada; o compressor recebe a potência elétrica $\dot W_{el}$; no
+condensador o calor $\dot Q_H$ é rejeitado à água de condensação (torre de resfriamento); a válvula de
+expansão fecha o ciclo. Em regime permanente, a \textbf{1ª Lei} aplicada ao ciclo fornece
+\begin{equation}
+\dot Q_H=\dot Q_L+\dot W_{el},
+\label{eq:1lei}
+\end{equation}
+e o desempenho é medido pelo coeficiente de performance
+\begin{equation}
+\COP=\frac{\dot Q_L}{\dot W_{el}}\qquad\Longrightarrow\qquad \dot W_{el}=\frac{\dot Q_L}{\COP}.
+\label{eq:cop}
+\end{equation}
+A \textbf{2ª Lei} (enunciado de Clausius) impõe um teto: nenhum refrigerador operando entre as
+temperaturas $T_L$ e $T_H$ supera o ciclo de Carnot,
+\begin{equation}
+\COP\leq\COP_{Carnot}=\frac{T_L}{T_H-T_L}.
+\label{eq:carnot}
+\end{equation}
+Com valores típicos de CAG -- evaporação a 5~°C (278,15~K) e condensação a 40~°C (313,15~K), hipóteses
+ilustrativas, pois a planilha não informa essas temperaturas -- obtém-se $\COP_{Carnot}\approx7,95$.
+A eficiência de 2ª Lei $\eta_{II}=\COP/\COP_{Carnot}$ vai de 0,56 (Chiller~1 a 20\,\% de carga) a
+0,81 (Chiller~3 no ponto ótimo). A diferença entre a potência real e a reversível é a potência
+dissipada pelas irreversibilidades, $\dot W_{el}-\dot Q_L/\COP_{Carnot}=T_H\,\dot S_{ger}$ (Gouy--Stodola):
+\emph{economizar energia elétrica num chiller é, fisicamente, gerar menos entropia}.
+
+\paragraph{Por que o COP depende da carga parcial.} As curvas da Tabela~\ref{tab:chillers} (Figura~\ref{fig:curvas})
+são parábolas côncavas com máximo entre 75\,\% e 80\,\% de carga. Fisicamente:
+\begin{itemize}
+\item \textbf{Em carga baixa} o COP cai porque perdas quase fixas (atrito mecânico, perdas em vazio do
+motor, bomba de óleo, controles) passam a pesar mais em relação a $\dot Q_L$, e a modulação de capacidade
+(palhetas de pré-rotação ou válvula de gaveta) estrangula o escoamento, um processo fortemente
+irreversível. Em compressores centrífugos, vazões muito baixas levam ainda à instabilidade (\emph{surge})
+-- daí a restrição $\PLR\ge 20\,\%$.
+\item \textbf{Em carga alta} os trocadores de calor, de área fixa ($\dot Q=UA\,\Delta T_{ml}$), exigem maiores
+diferenças de temperatura: a evaporação ocorre mais fria e a condensação mais quente. O ``\emph{lift}''
+$T_H-T_L$ aumenta e, pela Eq.~\eqref{eq:carnot}, o teto de desempenho diminui; somam-se as maiores perdas
+de carga no refrigerante.
+\item \textbf{Máquinas maiores são mais eficientes} (COP máximo de 5,40, 5,99 e 6,47): trocadores
+proporcionalmente maiores e compressores de maior rendimento. Assim, ordem de acionamento e
+nível de carga de cada chiller determinam o consumo da central.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{figuras/fig02_curvas_cop.png}
+\caption{Curvas $\COP\times\PLR$ dos três chillers, com o ponto de COP máximo destacado. A faixa cinza
+($\PLR<20\,\%$) é proibida pela restrição operacional.}
+\label{fig:curvas}
+\end{figure}
+
+\subsection{Modelagem matemática}
+Seja $Q_i(t)$ a carga térmica (kWt) atribuída ao chiller $i\in\{1,2,3\}$ na hora $t$, $u_i(t)\in\{0,1\}$ o
+seu estado (ligado/desligado) e $Q_{n,i}$ a capacidade nominal. O modelo de cada máquina é
+\begin{equation}
+\begin{gathered}
+\PLR_i=\frac{Q_i}{Q_{n,i}},\qquad
+\COP_i(\PLR_i)=a_i\PLR_i^2+b_i\PLR_i+c_i,\\[4pt]
+W_i=\frac{Q_i}{\COP_i(\PLR_i)}=\frac{Q_{n,i}\,\PLR_i}{a_i\PLR_i^2+b_i\PLR_i+c_i}.
+\end{gathered}
+\label{eq:modelo}
+\end{equation}
+Em cada hora valem o balanço de energia na água gelada e os limites operacionais:
+\begin{align}
+&\sum_{i=1}^{3}Q_i(t)=Q_{carga}(t), \label{eq:balanco}\\
+&0{,}2\,Q_{n,i}\,u_i(t)\;\le\;Q_i(t)\;\le\;Q_{n,i}\,u_i(t), \label{eq:plr}\\
+&N_i(d)=\sum_{t\in d}\max\{0,\;u_i(t)-u_i(t-1)\}\;\le\;2\quad\text{para todo dia } d. \label{eq:partidas}
+\end{align}
+A energia e o custo anuais, com $\Delta t=1$~h e tarifa horária $\tau(t)$, são
+\begin{equation}
+E=\sum_{t=1}^{8760}\sum_{i=1}^{3}W_i(t)\,\Delta t,\qquad
+C=\sum_{t=1}^{8760}\tau(t)\sum_{i=1}^{3}W_i(t)\,\Delta t,\qquad
+\COP_{sis}=\frac{\sum_t Q_{carga}(t)}{\sum_t\sum_i W_i(t)}.
+\label{eq:energia}
+\end{equation}
+
+\paragraph{Premissas adotadas.}
+\begin{enumerate}[label=(P\arabic*)]
+\item Regime quase-estacionário em cada hora (o transitório de partida, de minutos, não altera a energia
+horária de forma relevante; seu efeito mecânico é tratado pelo limite de partidas).
+\item A carga de cada hora deve ser atendida integralmente (não há tanque de termoacumulação).
+\item O COP depende apenas do PLR, como fornecido; a influência da temperatura da água de condensação
+não está nas curvas (limitação discutida na Seção~\ref{sec:baseline}).
+\item Fronteira de análise: potência elétrica dos chillers. Bombas e torres ficam fora da fronteira.
+\item Uma \emph{partida} é a transição desligado$\to$ligado; os contadores zeram às 0h; antes da primeira
+hora do ano todas as máquinas estão desligadas. Uma máquina ligada às 23h que segue ligada à 0h não
+conta nova partida.
+\item Tarifas de energia (R\$/kWh) por posto horário, conforme a planilha; não há tarifa de demanda (R\$/kW).
+\end{enumerate}
+
+% =========================================================================== SEÇÃO 2
+\section{Metodologia das estratégias de despacho e tratamento das restrições}
+
+\subsection{Estrutura comum do simulador}
+O script \texttt{cag\_otimizacao.py} percorre as 8.760 horas e, em cada uma, toma duas decisões:
+\textbf{(i)} qual combinação de máquinas fica ligada (7 combinações possíveis, codificadas em bits) e
+\textbf{(ii)} como a carga é dividida entre elas. As estratégias A, B e C são regras fixas para
+(i) e (ii); a estratégia D resolve as duas decisões por otimização. Uma combinação só é
+\emph{viável} numa hora se $\sum 0{,}2\,Q_{n,i}\le Q_{carga}\le\sum Q_{n,i}$ (soma sobre as máquinas
+ligadas), o que garante a Eq.~\eqref{eq:plr}.
+
+\subsection{Estratégias baseadas em regras}
+\paragraph{A -- Sequencial (linha de base atual).} Ordem fixa C1$\to$C2$\to$C3. Liga-se o C1; se a carga
+excede sua capacidade, liga-se o C2; se excede $Q_1+Q_2$, liga-se o C3. Cada máquina ligada recebe
+primeiro o mínimo de 20\,\% e o restante preenche C1, depois C2, depois C3 até 100\,\%. Isso reproduz o
+enunciado: o C1 vai a 100\,\% e, se a sobra for menor que 20\,\% da máquina seguinte, ela fica em 20\,\%
+e a anterior é aliviada.
+
+\paragraph{B -- Igualitária.} Usa o \emph{menor número de chillers} capazes de receber partes iguais
+(em kWt) dentro de $[20\,\%,100\,\%]$. O menor número de máquinas é obtido priorizando as maiores (com
+uma máquina, o C3 atende até 2.462~kWt; com duas, o par C2+C3 aceita partes iguais até 3.517~kWt). Acima
+de 3.517~kWt nenhum conjunto admite partes exatamente iguais (o C1 limitaria a 1.055~kWt por máquina);
+então ligam-se as três e aplica-se a divisão igualitária com saturação,
+$Q_i=\mathrm{clip}(\lambda,\,0{,}2Q_{n,i},\,Q_{n,i})$ com $\sum Q_i=Q_{carga}$ ($\lambda$ obtido por bisseção):
+o C1 fica em 100\,\% e o restante é dividido igualmente entre C2 e C3.
+
+\paragraph{C -- Proporcional à capacidade.} Todas as máquinas ligadas operam com o mesmo fator de carga,
+$\PLR_1=\PLR_2=\PLR_3=Q_{carga}/\sum Q_{n,\text{ligados}}$, com o mesmo critério de menor número de máquinas:
+C3 até 2.462~kWt, C2+C3 até 4.220~kWt e as três acima disso.
+
+A Tabela~\ref{tab:combos} mostra quantas horas cada estratégia passou em cada combinação. As poucas
+horas de B e C em combinações ``inesperadas'' (C2 sozinho, C1+C3) decorrem do intertravamento de
+partidas descrito a seguir.
+
+\begin{table}[H]
+\centering\small
+\caption{Horas por ano em cada combinação de máquinas ligadas.}
+\label{tab:combos}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Estratégia & C1 & C2 & C3 & C1+C2 & C1+C3 & C2+C3 & C1+C2+C3\\
+\midrule
+A & 275 & -- & -- & 4.685 & 766 & -- & 3.034 \\
+B & -- & 64 & 4.057 & -- & 28 & 3.368 & 1.243 \\
+C & -- & 64 & 4.144 & -- & -- & 4.551 & 1 \\
+D & 3 & 237 & 4.122 & -- & 299 & 4.096 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tratamento das restrições obrigatórias}
+\textbf{Carga parcial mínima.} Toda combinação é testada quanto à viabilidade antes de ser usada, e as
+regras de divisão nunca levam uma máquina ligada abaixo de 20\,\% ou acima de 100\,\%.
+
+\textbf{Limite de 2 partidas/dia.} Aplicadas ``ao pé da letra'', as regras A, B e C violam o limite:
+sem proteção, o C3 chegaria a 1/3/4 (C1/C2/C3) partidas em um dia na estratégia A,
+5/4/1 na B e 1/4/1 na C, porque a carga oscila em torno dos limiares de troca de combinação.
+Para A, B e C foi implementado um \textbf{intertravamento anti-ciclagem} típico de CLP: ao realizar a
+2ª partida do dia, a máquina fica travada ligada até a 0h (ela não poderia partir de novo). Enquanto
+travada, ela entra obrigatoriamente no conjunto ligado e a regra da estratégia distribui a carga entre
+todas as máquinas ligadas. O intertravamento alterou a decisão em 799~h (A), 664~h (B) e
+218~h (C); nenhuma hora exigiu liberação forçada da trava. Na estratégia D o limite é imposto
+exatamente pela programação dinâmica (Seção~\ref{sec:dp}). Ao final de cada simulação o código verifica
+as restrições em todas as 8.760 horas (função \texttt{verifica\_restricoes}): PLR em $[0{,}2;\,1]$,
+no máximo 2 partidas/dia e balanço de energia com erro inferior a $10^{-12}$~kWt.
+
+\subsection{Estratégia D -- Otimizada}
+\label{sec:otim}
+O problema de cada dia é de programação \emph{inteira mista não linear}: variáveis binárias $u_i(t)$
+(quais máquinas), variáveis contínuas $Q_i(t)$ (quanto cada uma) e restrições que acoplam as horas do
+dia (partidas). Ele foi decomposto em três camadas:
+
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Divisão ótima de carga (contínua).} Para cada hora e cada uma das 7 combinações viáveis,
+o Nelder--Mead adaptativo (Algoritmo~\ref{alg:nm}) encontra a divisão de carga de menor potência,
+$W^{*}(t,k)$.
+\item \textbf{Tabela de custos.} $W^{*}(t,k)$ é guardada para as 8.760 horas $\times$ 7 combinações
+(cerca de 35 mil otimizações por cenário, $\approx 25$~s).
+\item \textbf{Sequência ótima de combinações (discreta).} Uma programação dinâmica percorre o ano e escolhe
+a combinação de cada hora que minimiza $\sum_t W^{*}(t,k_t)$ respeitando as 2 partidas/dia
+(Algoritmo~\ref{alg:dp}).
+\end{enumerate}
+
+\subsubsection{Divisão ótima de carga: formulação e algoritmo de Nelder--Mead}
+Para uma combinação com $n$ máquinas ligadas, o problema contínuo é
+\begin{equation}
+\min_{\PLR_1,\dots,\PLR_n}\;\sum_{j=1}^{n}W_j(\PLR_j)\quad\text{s.a.}\quad
+\sum_{j=1}^{n}Q_{n,j}\PLR_j=Q_{carga},\qquad 0{,}2\le\PLR_j\le 1.
+\label{eq:prob}
+\end{equation}
+O Nelder--Mead é um método \emph{sem derivadas} e \emph{sem restrições}; por isso o problema foi
+reescrito em três passos:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Eliminação da igualdade:} as variáveis livres são $z=(\PLR_1,\dots,\PLR_{n-1})$ e a última
+(maior) máquina fecha o balanço: $\PLR_n(z)=\big(Q_{carga}-\sum_{j<n}Q_{n,j}z_j\big)/Q_{n,n}$. Assim a
+dimensão é $n-1\in\{1,2\}$.
+\item \textbf{Penalidade exata (L1) para os limites:} com $\bar p=\mathrm{clip}(p,\,0{,}2,\,1)$,
+\begin{equation}
+f(z)=\sum_{j=1}^{n}W_j\big(\overline{\PLR_j(z)}\big)+M\sum_{j=1}^{n}\big|\PLR_j(z)-\overline{\PLR_j(z)}\big|,
+\qquad M=10^{5}~\text{kW},
+\label{eq:pen}
+\end{equation}
+de modo que qualquer violação custa muito mais do que qualquer ganho de potência e o mínimo de $f$ fica
+na região viável.
+\item \textbf{Ponto inicial global:} $W_j(\PLR)$ é \emph{côncava} para $\PLR$ abaixo de $\approx 0{,}47$--$0{,}49$
+(o COP sobe rápido) e convexa acima disso, de modo que a soma pode ter mais de um mínimo local (ótimos
+``nas quinas'', com máquinas em 20\,\% ou 100\,\%). Como o Nelder--Mead é local, ele parte do melhor
+ponto de uma grade grossa (passo 0,05 de PLR) e refina a solução até a tolerância $10^{-7}$.
+\end{enumerate}
+
+O Algoritmo~\ref{alg:nm} segue o modelo do Anexo~I do guia; os números de linha aparecem entre
+colchetes como comentários na função \texttt{nelder\_mead\_adaptativo} do código.
+
+\begin{algorithm}[H]
+\caption{Nelder--Mead com parâmetros adaptativos (Gao \& Han, 2012) aplicado à divisão de carga}
+\label{alg:nm}
+\small
+\begin{algorithmic}[1]
+\Require $f:\mathbb{R}^n\to\mathbb{R}$ (Eq.~\ref{eq:pen}), $x^{(0)}$ (melhor ponto da grade grossa), passo $=0{,}025$, $tol=10^{-7}$, $k_{max}=400$
+\Ensure $x^{*}\approx\arg\min f(x)$
+\State $n\gets\dim(x^{(0)})$;\quad $n_{ef}\gets\max(n,2)$
+\State $\alpha=1,\;\beta=1+\frac{2}{n_{ef}},\;\gamma=\frac{3}{4}-\frac{1}{2n_{ef}},\;\delta=1-\frac{1}{n_{ef}}$ \Comment{parâmetros adaptativos}
+\State $S^{(0)}=\{x^{(0)},\,x^{(0)}+\text{passo}\cdot e_1,\dots,x^{(0)}+\text{passo}\cdot e_n\}$ \Comment{simplex inicial}
+\State $k\gets 0$
+\While{$k<k_{max}$}
+\State ordene os vértices: $f(x_1)\le f(x_2)\le\dots\le f(x_{n+1})$
+\State $\bar x\gets\frac{1}{n}\sum_{i=1}^{n}x_i$ \Comment{centróide dos $n$ melhores}
+\State $x_r\gets\bar x+\alpha(\bar x-x_{n+1})$;\quad $f_r\gets f(x_r)$ \Comment{reflexão}
+\If{$f(x_1)\le f_r<f(x_n)$}
+\State $x_{n+1}\gets x_r$ \Comment{aceita a reflexão}
+\ElsIf{$f_r<f(x_1)$}
+\State $x_e\gets\bar x+\beta(x_r-\bar x)$;\quad $f_e\gets f(x_e)$ \Comment{expansão}
+\If{$f_e<f_r$}
+\State $x_{n+1}\gets x_e$ \Comment{aceita a expansão}
+\Else
+\State $x_{n+1}\gets x_r$
+\EndIf
+\Else
+\If{$f_r<f(x_{n+1})$}
+\State $x_c\gets\bar x+\gamma(x_r-\bar x)$ \Comment{contração externa}
+\Else
+\State $x_c\gets\bar x-\gamma(\bar x-x_{n+1})$ \Comment{contração interna}
+\EndIf
+\If{$f(x_c)<f(x_{n+1})$}
+\State $x_{n+1}\gets x_c$ \Comment{aceita a contração}
+\Else
+\For{$i=2,\dots,n+1$}
+\State $x_i\gets x_1+\delta(x_i-x_1)$ \Comment{encolhimento (\emph{shrink})}
+\EndFor
+\EndIf
+\EndIf
+\State $k\gets k+1$
+\If{$\mathrm{diam}(S^{(k)})\le tol$ \textbf{ou} $\max_i|f(x_i)-f(x_1)|\le tol$}
+\State \textbf{pare}
+\EndIf
+\EndWhile
+\State \Return $x^{*}=x_1$ \Comment{depois: reparo de limites e balanço ($<10^{-6}$)}
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Como o algoritmo funciona.} O simplex é uma figura de $n+1$ vértices ($n=1$: um segmento;
+$n=2$: um triângulo no plano $(\PLR_1,\PLR_2)$). A cada iteração o pior vértice é \emph{refletido} através
+do centróide dos demais; se a reflexão é muito boa, o simplex se \emph{expande} na direção promissora; se é
+ruim, ele se \emph{contrai}; se nem a contração melhora, todo o simplex \emph{encolhe} em torno do melhor
+vértice. O simplex ``rola'' pela superfície de potência e se fecha sobre o mínimo, sem usar derivadas -- o
+que é conveniente aqui, porque a penalidade da Eq.~\eqref{eq:pen} não é derivável nos limites. Os
+parâmetros de Gao e Han (2012) reduzem a expansão e o encolhimento conforme a dimensão cresce, evitando a
+degeneração do simplex em problemas maiores. Para $n=2$ eles coincidem com os valores clássicos
+($\alpha=1$, $\beta=2$, $\gamma=0{,}5$, $\delta=0{,}5$); para $n=1$ a fórmula daria $\delta=0$ (encolhimento
+degenerado), por isso usa-se $n_{ef}=\max(n,2)$. O código é geral e vale para centrais com mais chillers,
+onde o caráter adaptativo passa a fazer diferença.
+
+\paragraph{Condição de ótimo e interpretação física.} No ótimo interior, as condições de
+Karush--Kuhn--Tucker (multiplicador de Lagrange $\lambda$ do balanço) exigem
+\begin{equation}
+\frac{\partial W_i}{\partial Q_i}=\frac{\COP_i-\PLR_i\,\COP_i'}{\COP_i^{2}}=\lambda\quad\text{para toda máquina estritamente entre 20\,\% e 100\,\%},
+\label{eq:kkt}
+\end{equation}
+isto é, a \emph{potência marginal} (kWe por kWt adicional) deve ser igual em todas as máquinas. O ótimo
+\emph{não} é colocar cada máquina no seu ponto de COP máximo, e sim igualar custos marginais. A
+potência marginal de cada chiller é mínima em $\PLR\approx 0{,}47$--$0{,}49$ (ponto de inflexão de
+$W_i$), bem abaixo do ponto de COP máximo -- isso explica por que a estratégia D usa o pequeno C1 apenas
+como máquina de ``ajuste fino'' entre 20\,\% e 48\,\% (Seção~\ref{sec:critica}).
+
+\paragraph{Validação do otimizador.} Em 200 casos sorteados (hora e combinação aleatórias), o resultado
+do Nelder--Mead foi comparado com (i) busca exaustiva em grade fina (passo 0,001 de PLR) e
+(ii) \texttt{scipy.optimize.minimize} (SLSQP) com as restrições explícitas. A maior diferença para a
+busca exaustiva foi de 0,022~kW (tolerância numérica). Já o SLSQP, que usa gradientes, ficou preso
+em mínimos locais em 4 casos, com até 1,26~kW a mais que o Nelder--Mead com ponto
+inicial global -- evidência concreta da não convexidade discutida acima.
+
+\subsubsection{Programação dinâmica para o limite de partidas}
+\label{sec:dp}
+O limite de partidas acopla as horas do dia: desligar uma máquina numa hora pode impedir que ela volte
+mais tarde. Uma otimização hora a hora ``gulosa'' não enxerga esse efeito; a programação dinâmica
+(Bellman, 1957), sim. O estado do sistema é $s=(u,c)$, com $u\in\{0,1\}^3$ (máquinas ligadas) e
+$c\in\{0,1,2\}^3$ (partidas já usadas no dia): $8\times 27=216$ estados. Uma transição $u\to u'$ gera
+partidas $u'\wedge\neg u$ e leva a $c'=c+(u'\wedge\neg u)$ (ou $c'=u'\wedge\neg u$ na primeira hora do
+dia); só são permitidas transições com $c'\le 2$. A recursão é
+\begin{equation}
+V_t(u',c')=W^{*}(t,u')+\min_{(u,c)\to(u',c')}\Big[V_{t-1}(u,c)+\varepsilon\cdot n_{partidas}\Big],
+\label{eq:bellman}
+\end{equation}
+em que $\varepsilon=10^{-3}$~kWh é apenas um desempate a favor de menos partidas. Ao final, o caminho
+ótimo é reconstruído de trás para frente. Como toda combinação viável é considerada em toda hora, o
+resultado é o \textbf{ótimo global} do problema discreto dado $W^{*}$. A hipótese implícita é conhecer o
+perfil de carga do dia (despacho \emph{day-ahead}); o efeito de relaxá-la é avaliado na Seção~\ref{sec:critica}.
+
+\begin{algorithm}[H]
+\caption{Despacho ótimo anual da CAG (Estratégia D)}
+\label{alg:dp}
+\small
+\begin{algorithmic}[1]
+\Require $Q_{carga}(t)$, $t=1..8760$; curvas $\COP_i(\PLR)$; $\PLR_{min}=0{,}2$; $N_{max}=2$
+\Ensure combinação $k_t$ e cargas $Q_i(t)$ de cada hora
+\For{$t=1$ \textbf{até} $8760$}
+\For{cada combinação $k\in\{1,\dots,7\}$ viável em $t$}
+\State $x^{(0)}\gets$ melhor ponto da grade grossa; \;$W^{*}(t,k),Q^{*}(t,k)\gets$ \textsc{NelderMead}$(f,x^{(0)})$
+\EndFor
+\EndFor
+\State $V_0(\text{tudo desligado},\,c=0)\gets 0$; demais estados $\gets\infty$
+\For{$t=1$ \textbf{até} $8760$}
+\If{$t$ é a primeira hora do dia}
+\State use transições com contadores $c$ zerados
+\EndIf
+\State calcule $V_t(s')$ pela Eq.~\eqref{eq:bellman} para os 216 estados e guarde o predecessor ótimo
+\EndFor
+\State $s^{*}_{8760}\gets\arg\min_s V_{8760}(s)$; reconstrua $s^{*}_{8759},\dots,s^{*}_1$ pelos predecessores
+\State \Return $k_t=u(s^{*}_t)$ e $Q_i(t)=Q^{*}(t,k_t)$
+\end{algorithmic}
+\end{algorithm}
+
+% =========================================================================== SEÇÃO 3
+\section{Resultados comparativos e análise crítica}
+
+\subsection{Tabela comparativa anual}
+\begin{table}[H]
+\centering\small
+\caption{Indicadores anuais das quatro estratégias (8.760 h). Economias calculadas frente à Sequencial.}
+\label{tab:anual}
+\begin{tabularx}{\linewidth}{lRRRRRR}
+\toprule
+ & \multicolumn{2}{c}{Consumo e custo} & \multicolumn{2}{c}{Economia de energia} & \multicolumn{2}{c}{Economia financeira}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Estratégia & MWh/ano & \Rs/ano & MWh/ano & \% & \Rs/ano & \%\\
+\midrule
+A – Sequencial & 3.892,5 & 2.784.630 & 0,0 & 0,00 & 0 & 0,00 \\
+B – Igualitária & 3.507,8 & 2.522.939 & 384,7 & 9,88 & 261.691 & 9,40 \\
+C – Proporcional & 3.422,5 & 2.454.879 & 470,0 & 12,07 & 329.751 & 11,84 \\
+D – Otimizada & 3.412,5 & 2.448.074 & 479,9 & 12,33 & 336.556 & 12,09 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Indicadores complementares: COP médio do sistema, horário de ponta, partidas e horas de operação
+(C1 / C2 / C3).}
+\label{tab:ind}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrccr}
+\toprule
+Estratégia & COP$_{sis}$ & Ponta (MWh) & Ponta (\Rs) & Partidas/ano & Horas ligado & Máquina$\cdot$h\\
+\midrule
+A – Sequencial & 5,50 & 447,3 & 648.647 & 1/193/394 & 8.760/7.719/3.800 & 20.279 \\
+B – Igualitária & 6,11 & 419,4 & 608.143 & 242/393/63 & 1.271/4.675/8.696 & 14.642 \\
+C – Proporcional & 6,26 & 401,1 & 581.635 & 1/395/63 & 1/4.616/8.696 & 13.313 \\
+D – Otimizada & 6,28 & 400,4 & 580.518 & 238/499/90 & 305/4.336/8.520 & 13.161 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A estratégia otimizada é a de menor consumo e custo: economiza 479,9~MWh/ano (12,3\,\%) e
+\Rs~336.556/ano (12,1\,\%) frente à operação atual, elevando o COP médio do sistema de 5,50 para
+6,28 (+14,1\,\%). A economia financeira percentual é ligeiramente menor que a energética porque,
+na ponta, a carga é alta e a margem de otimização relativa é menor. Ainda assim, o consumo na ponta
+cai 10,5\,\% e o custo na ponta, \Rs~68.129/ano (10,5\,\%). A potência máxima horária também
+diminui (de 736,8 para 699,9~kWe no ano e de 686,0 para 625,3~kWe na ponta), o que traria benefício
+adicional numa tarifa com cobrança de demanda.
+
+\subsection{Consumo mensal}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig03_consumo_mensal.png}
+\caption{Consumo elétrico mensal (MWh/mês) das quatro estratégias. Valores na Tabela~\ref{tab:mensal} (Apêndice~B).}
+\label{fig:mensal}
+\end{figure}
+O consumo acompanha a sazonalidade da carga (maior nos meses mais quentes da série, de dezembro a
+março, e menor em junho--agosto) e a ordenação A $>$ B $>$ C $\gtrsim$ D se mantém em todos os meses. A economia absoluta da D
+é maior nos meses quentes (44,8~MWh em janeiro, 11,9\,\%) do que no inverno (32,9~MWh em agosto,
+11,8\,\%): com carga alta, a Sequencial obriga o C3 a entrar em carga baixíssima e mantém o C1 saturado,
+justamente as condições de pior COP.
+
+\subsection{Curvas COP $\times$ carga parcial e faixas reais de operação}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig04_cop_faixas_operacao.png}
+\caption{Curva COP $\times$ PLR de cada chiller (acima) e faixa real de operação de cada estratégia
+(abaixo, nas horas em que a máquina esteve ligada). A linha tracejada marca o PLR de COP máximo.}
+\label{fig:faixas}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Operação de cada chiller: horas ligado, faixa de PLR P5--P95 em \% (mediana) e COP médio
+ponderado pela energia ($\sum Q/\sum W$).}
+\label{tab:faixas}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l rcr rcr rcr}
+\toprule
+ & \multicolumn{3}{c}{Chiller 1 (300 TR)} & \multicolumn{3}{c}{Chiller 2 (500 TR)} & \multicolumn{3}{c}{Chiller 3 (700 TR)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+ & h & PLR (\%) & COP & h & PLR (\%) & COP & h & PLR (\%) & COP\\
+\midrule
+A & 8.760 & 85--100 (100) & 5,21 & 7.719 & 20--100 (75) & 5,77 & 3.800 & 20--83 (23) & 5,66 \\
+B & 1.271 & 78--100 (100) & 5,22 & 4.675 & 60--97 (81) & 5,94 & 8.696 & 41--91 (61) & 6,30 \\
+C & 1 & 81 & 5,39 & 4.616 & 59--90 (74) & 5,95 & 8.696 & 47--93 (73) & 6,39 \\
+D & 305 & 20--48 (42) & 4,91 & 4.336 & 49--85 (68) & 5,92 & 8.520 & 53--95 (78) & 6,42 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Análise crítica: por que a estratégia otimizada vence}
+\label{sec:critica}
+\paragraph{1) A Sequencial usa as máquinas ``ao contrário''.} Na estratégia A o C1 -- a máquina menor e
+menos eficiente (COP máximo 5,40) -- fica ligado as 8.760~h, quase sempre a 100\,\%, acima do seu ponto
+ótimo (COP médio 5,21), e sozinho consome 1.745~MWh (45\,\% da energia da central).
+O C3 -- a melhor máquina (COP máximo 6,47) -- só entra quando a carga passa de 2.813~kWt e, por ser o
+último da fila, recebe apenas a sobra: mediana de 23\,\% de carga, COP médio 5,66, no trecho
+mais íngreme da curva (Figura~\ref{fig:faixas}). A D faz o oposto: o C3 opera 8.520~h com mediana
+de 78\,\% de carga, colado ao seu ótimo (80\,\%), com COP médio 6,42, e responde por
+74\,\% da energia; o C2 complementa e o C1 opera só 305~h.
+
+\paragraph{2) ``Quais ligar'' e ``quanto cada uma assume'' contam ambos.} Para separar os efeitos, a
+estratégia A foi recalculada mantendo as \emph{mesmas máquinas ligadas}, mas com a divisão ótima de carga
+(Figura~\ref{fig:variantes}): o consumo cai de 3.892,5 para 3.625,4~MWh/ano (267,1~MWh, 56\,\% do
+ganho total). Os 212,8~MWh restantes vêm de escolher as combinações certas. As estratégias B e C
+capturam a maior parte do ganho de seleção porque, ao priorizarem o menor número de máquinas, colocam o C3
+para trabalhar primeiro. A C fica a apenas 9,9~MWh/ano (\Rs~6.805) da D: como os três chillers têm
+pontos ótimos parecidos (75--80\,\%) e curvas de formato semelhante, igualar os PLR quase iguala as
+potências marginais da Eq.~\eqref{eq:kkt}. A D ganha nas horas em que vale a pena fugir dessa regra:
+carga baixa (o C2 sozinho é mais eficiente que o C3 sozinho abaixo de $\approx$ 995~kWt), uso do C1 como ajuste fino na
+faixa em que sua potência marginal é mínima (20--48\,\%) e divisões assimétricas quando há
+máquinas nos limites.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{figuras/fig06_variantes.png}
+\caption{Consumo anual das estratégias e das variantes usadas na análise crítica (eixo iniciando em
+3.200~MWh para evidenciar as diferenças).}
+\label{fig:variantes}
+\end{figure}
+
+\paragraph{3) O ganho depende da faixa de carga.} A Figura~\ref{fig:cops} mostra o COP do sistema em
+função da carga total. A curva da D é a envoltória superior: até 2.462~kWt basta uma máquina e o COP
+segue a curva do C3, com máximo perto de 2.000~kWt ($\PLR_3\approx 0{,}8$); acima disso uma segunda
+máquina é obrigatória e há um degrau. A Sequencial tem o pior desempenho em toda a faixa, com quedas
+quando uma nova máquina entra a 20\,\% (logo acima de $Q_1$ e de $Q_1+Q_2$). A Igualitária cai
+bruscamente acima de 3.517~kWt, quando o C1 entra saturado em 100\,\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{figuras/fig05_cop_sistema_carga.png}
+\caption{COP do sistema (mediana por faixa de 100~kWt) em função da carga térmica, e número de horas do
+ano em cada faixa. Linhas verticais: capacidades acumuladas.}
+\label{fig:cops}
+\end{figure}
+
+\paragraph{4) O limite de partidas custa pouco, desde que seja planejado.} Sem o limite, o despacho ótimo
+hora a hora consumiria 3.412,50~MWh/ano, mas chegaria a 4/4/3 partidas/dia (C1/C2/C3). Com a
+programação dinâmica o consumo é 3.412,54~MWh/ano: o limite custa apenas 0,04~MWh/ano. Por outro
+lado, um otimizador ``guloso'' em tempo real, que escolhe a melhor combinação de cada hora sem prever o
+resto do dia e se protege com o mesmo intertravamento de A, B e C, consome 3.427,6~MWh/ano
+(11,9\,\% de economia) -- pior que a regra C. A lição de engenharia é clara: \textbf{o orçamento de partidas
+precisa ser planejado com previsão de carga}; otimizar cada hora isoladamente gasta partidas cedo e deixa
+máquinas travadas em carga baixa à noite.
+
+\begin{table}[H]
+\centering\small
+\caption{Variantes avaliadas. $^{*}$Violam o limite de 2 partidas/dia; servem apenas como referência.}
+\label{tab:var}
+\begin{tabularx}{\linewidth}{Xrrccc}
+\toprule
+Variante & MWh/ano & Econ. (\%) & Máx. part./dia & Partidas/ano & $\le 2$/dia?\\
+\midrule
+A – Sequencial & 3.892,5 & 0,00 & 1/2/2 & 1/193/394 & sim \\
+A sem intertravamento$^{*}$ & 3.914,6 & -0,57 & 1/3/4 & 1/108/423 & NÃO \\
+A com divisão ótima (mesmas máquinas) & 3.625,4 & 6,86 & 1/2/2 & 1/193/394 & sim \\
+B – Igualitária & 3.507,8 & 9,88 & 2/2/1 & 242/393/63 & sim \\
+B sem intertravamento$^{*}$ & 3.482,3 & 10,54 & 5/4/1 & 280/413/1 & NÃO \\
+C – Proporcional & 3.422,5 & 12,07 & 1/2/1 & 1/395/63 & sim \\
+C sem intertravamento$^{*}$ & 3.417,6 & 12,20 & 1/4/1 & 1/413/1 & NÃO \\
+D tempo real (sem previsão) & 3.427,6 & 11,94 & 2/2/2 & 206/467/152 & sim \\
+D – Otimizada (programação dinâmica) & 3.412,5 & 12,33 & 2/2/2 & 238/499/90 & sim \\
+D sem limite de partidas$^{*}$ & 3.412,5 & 12,33 & 4/4/3 & 264/540/103 & NÃO \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{5) Partidas, horas de operação e desgaste.} A D faz mais partidas que a A (827 contra
+588 por ano), pois explora a troca de máquinas, mas reduz as horas de operação somadas das máquinas
+de 20.279 para 13.161~máquina$\cdot$h (35,1\,\%), aliviando o desgaste acumulado. Além disso, atribuindo à
+programação dinâmica um custo equivalente por partida (Tabela~\ref{tab:part}), as partidas caem de
+827 para 338 por ano (59\,\%) com penalidade de 20~kWh/partida, a um custo de apenas
+1,6~MWh/ano -- menos partidas que a própria operação atual.
+
+\begin{table}[H]
+\centering\small
+\caption{Compromisso energia $\times$ partidas na estratégia D (programação dinâmica com custo por partida).}
+\label{tab:part}
+\begin{tabular}{rrrrrr}
+\toprule
+Penalidade (kWh/partida) & Consumo D (MWh/ano) & C1 & C2 & C3 & Total de partidas\\
+\midrule
+$\approx 0$ & 3.412,5 & 238 & 499 & 90 & 827 \\
+5 & 3.413,1 & 64 & 354 & 4 & 422 \\
+20 & 3.414,1 & 34 & 303 & 1 & 338 \\
+50 & 3.414,5 & 26 & 298 & 1 & 325 \\
+100 & 3.414,5 & 25 & 298 & 1 & 324 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{6) Leitura pela 2ª Lei.} Com as temperaturas ilustrativas da Seção~\ref{sec:termo}, a potência
+mínima reversível para retirar os 21.427~MWh$_t$ do ano seria $Q_L/\COP_{Carnot}\approx$ 2.696~MWh. A
+parcela dissipada em irreversibilidades ($T_H\,S_{ger}$) cai de 1.196~MWh (A) para 716~MWh (D), uma
+redução de 40,1\,\% na destruição de exergia; a eficiência de 2ª Lei média da central passa de
+0,69 para 0,79. A otimização não ``cria'' energia: ela evita operar as máquinas onde as
+irreversibilidades (estrangulamento em carga baixa, grandes $\Delta T$ nos trocadores em carga alta) são maiores.
+
+% =========================================================================== SEÇÃO 4
+\section{Linha de base energética, normalização (ISO 50001 / IPMVP) e sensibilidade}
+\label{sec:baseline}
+
+\subsection{Plano de medição e verificação}
+A ação de eficiência energética (AEE) é a troca da lógica de despacho; ela afeta apenas a CAG. Adota-se
+a \textbf{Opção B do IPMVP} (medição isolada da AEE com medição de todos os parâmetros): a fronteira de
+medição é o quadro elétrico dos chillers, com medição contínua de energia (kWh), temperatura externa e
+produção. A Opção C (toda a instalação) não seria adequada porque a economia esperada (cerca de 12\,\% da
+CAG) se diluiria nas demais cargas da fábrica. O período de linha de base é um ano completo de operação
+Sequencial, e o modelo de ajuste segue a Eq.~(1a) do IPMVP:
+\begin{equation}
+\text{Economia}=E_{base}(T_{ext},P_{prod})\big|_{\text{período de verificação}}-E_{medida,\text{verificação}}.
+\label{eq:ipmvp}
+\end{equation}
+
+\subsection{Modelo de regressão da linha de base}
+O consumo horário da Estratégia A foi ajustado por mínimos quadrados ordinários
+com a classe \texttt{OLS} do módulo \texttt{statsmodels.regression.\allowbreak linear\_model} (método \texttt{fit}):
+\begin{equation}
+E_{base}\;[\text{kWh/h}] = -139{,}54 + 14{,}296\cdot T_{ext} + 3{,}1561\cdot P_{prod}
+\qquad (R^2=0,9828).
+\label{eq:baseline}
+\end{equation}
+Seguindo a recomendação do IPMVP (seção 4.8.4) de consolidar dados horários em diários, ajustou-se também
+o modelo diário $E_{dia}=-3.852{,}8+358{,}18\cdot\bar T_{ext}+3{,}2299\cdot P_{dia}$ ($R^2=0,9950$).
+
+\begin{table}[H]
+\centering\small
+\caption{Coeficientes das regressões (OLS). $E$ em kWh, $T$ em °C, $P$ em t (por hora ou por dia).}
+\label{tab:coef}
+\begin{tabularx}{\linewidth}{Xrrrrc}
+\toprule
+Termo & Coeficiente & Erro padrão & $t$ & $p$-valor & IC 95\,\%\\
+\midrule
+\multicolumn{6}{l}{\textit{Modelo horário ($n=8.760$)}}\\
+$\beta_0$ (intercepto) & -139,5438 & 0,9599 & -145,4 & $<10^{-16}$ & [-141,425; -137,662] \\
+$\beta_1\cdot T_{ext}$ & 14,2963 & 0,0403 & 355,0 & $<10^{-16}$ & [14,217; 14,375] \\
+$\beta_2\cdot P_{prod}$ & 3,1561 & 0,0073 & 429,4 & $<10^{-16}$ & [3,142; 3,171] \\
+\midrule
+\multicolumn{6}{l}{\textit{Modelo diário ($n=365$)}}\\
+$\beta_0$ (intercepto) & -3.852,8129 & 63,2599 & -60,9 & $<10^{-16}$ & [-3.977,216; -3.728,410] \\
+$\beta_1\cdot T_{ext}$ & 358,1784 & 2,2990 & 155,8 & $<10^{-16}$ & [353,657; 362,700] \\
+$\beta_2\cdot P_{prod}$ & 3,2299 & 0,0147 & 219,5 & $<10^{-16}$ & [3,201; 3,259] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Avaliação estatística dos modelos (IPMVP, Apêndice B-2.2) e valores de referência.}
+\label{tab:est}
+\begin{tabular}{lrrl}
+\toprule
+Indicador & Horário & Diário & Referência\\
+\midrule
+$R^2$ & 0,9828 & 0,9950 & $\ge 0{,}75$ (IPMVP B-2.2.1)\\
+$R^2$ ajustado & 0,9828 & 0,9950 & --\\
+Erro padrão da estimativa (kWh) & 18,11 & 141,83 & Eq. B-11\\
+CV(RMSE) (\%) & 4,08 & 1,33 & Eq. B-12; usual $\le$ 20--30\,\% (ASHRAE G14)\\
+$|t|$ mínimo dos coeficientes & 145 & 60,9 & $\ge 2$ (IPMVP B-2.2.3)\\
+Estatística F & 250.768 & 36.216 & $p(F)<10^{-16}$\\
+Durbin--Watson & 1,39 & 2,02 & $\approx 2$ = resíduos independentes\\
+Autocorrelação lag-1 dos resíduos & 0,30 & -0,01 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig07_regressao_linha_base.png}
+\caption{(a) Consumo horário medido (Sequencial) $\times$ previsto pela linha de base, com a reta 1:1.
+(b) Série diária medida e prevista: o modelo reproduz o ciclo semanal e a sazonalidade.}
+\label{fig:reg}
+\end{figure}
+
+\paragraph{Qualidade do ajuste.} O modelo explica 0,9828$\times$100\,\% da variância do consumo horário,
+bem acima do limiar de 0,75 indicado pelo IPMVP, e o CV(RMSE) de 4,08\,\% está muito abaixo dos
+limites usuais de M\&V. Todos os coeficientes são significativos ($|t|\ge$ 145 $\gg 2$; $p<10^{-16}$).
+O IPMVP lembra que o $R^2$ é apenas uma verificação inicial; por isso foram examinados também os resíduos.
+No modelo horário eles são autocorrelacionados (Durbin--Watson 1,39, $\rho_1=0,30$): a carga de
+uma hora ``lembra'' a da hora anterior, e os erros-padrão horários ficam otimistas. No modelo diário a
+autocorrelação desaparece (DW $=2,02$), confirmando a recomendação do IPMVP de consolidar dados
+horários. Os dois modelos concordam nos totais anuais; o horário é usado para o IDE e o diário para
+inferência.
+
+\paragraph{Interpretação física dos coeficientes.}
+\begin{itemize}
+\item $\beta_1=14,296$~kWh/°C (por hora): cada grau a mais de temperatura externa acrescenta
+14,296~kWh por hora ao consumo (3,22\,\% do consumo médio horário), ou cerca de 125~MWh/ano por
+°C de aumento médio. Ele traduz o maior ganho de calor sensível e latente vindo do ambiente. Como as
+curvas fornecidas não dependem da temperatura de condensação, $\beta_1$ aqui capta apenas o efeito
+da carga; numa planta real ele seria maior, pois o COP também cai com o ar mais quente (maior $T_H$ na
+Eq.~\ref{eq:carnot}).
+\item $\beta_2=3,1561$~kWh/t: energia elétrica marginal por tonelada produzida (calor do produto a ser
+retirado).
+\item \textbf{Verificação de consistência física:} ajustando a carga térmica pelas mesmas variáveis,
+$Q_{carga}=-970{,}4+83{,}67\,T_{ext}+18{,}46\,P_{prod}$ ($R^2=0,990$), as razões
+$\gamma_1/\beta_1=5,85$ e $\gamma_2/\beta_2=5,85$ são iguais: ambas representam o
+\emph{COP marginal} da operação Sequencial, isto é, quantos kWt são retirados por kWe adicional. A
+regressão estatística ``enxerga'' a termodinâmica do sistema.
+\item $\beta_0=-139,54$~kWh: o intercepto negativo não é uma carga-base física. Ele resulta da
+extrapolação para $T_{ext}=0$~°C e $P_{prod}=0$, muito fora da faixa observada (11,2--38,8~°C;
+20,0--116,4~t/h). Como alerta o IPMVP (B-2.1.1), o modelo só deve ser aplicado dentro da faixa
+dos dados de ajuste; nela, ele corrige a inclinação da relação, e a carga-base física (perdas pela
+envoltória, bombas) está incorporada ao conjunto $\beta_0+\beta_1 T+\beta_2 P$.
+\end{itemize}
+
+\subsection{Indicador de Desempenho Energético (IDE) normalizado}
+Conforme a ISO~50001 e a ISO~50006, definiu-se o IDE normalizado como a razão entre o consumo real e o
+consumo esperado pela linha de base \emph{nas mesmas condições} de clima e produção:
+\begin{equation}
+\mathrm{IDE}=\frac{\sum E_{real}}{\sum E_{base}(T_{ext},P_{prod})}\qquad
+(\mathrm{IDE}=1:\ \text{desempenho da linha de base};\ \mathrm{IDE}<1:\ \text{melhoria}).
+\label{eq:ide}
+\end{equation}
+Os valores anuais são 1,000 (A), 0,901 (B), 0,879 (C) e 0,877 (D). Por construção, o IDE da
+própria linha de base oscila em torno de 1 ($\pm 1\,\%$ mês a mês, Figura~\ref{fig:ide}a), enquanto o da D
+fica estável entre 0,87 e 0,89 o ano todo: a melhoria é \emph{estrutural}, não um efeito de meses frios ou
+de baixa produção. Indicadores de intensidade complementares estão na Tabela~\ref{tab:ide}.
+
+\begin{table}[H]
+\centering\small
+\caption{Indicadores de desempenho energético por estratégia.}
+\label{tab:ide}
+\begin{tabular}{lrrr}
+\toprule
+Estratégia & kWh$_e$ por TR$\cdot$h & kWh$_e$ por t produzida & IDE normalizado\\
+\midrule
+A – Sequencial & 0,639 & 6,19 & 1,000 \\
+B – Igualitária & 0,576 & 5,58 & 0,901 \\
+C – Proporcional & 0,562 & 5,44 & 0,879 \\
+D – Otimizada & 0,560 & 5,43 & 0,877 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig08_ide_cusum.png}
+\caption{(a) IDE normalizado mensal. (b) Soma acumulada (CUSUM) da energia evitada pela Estratégia D em
+relação à linha de base ajustada.}
+\label{fig:ide}
+\end{figure}
+
+\paragraph{Comprovação da economia.} Aplicando a Eq.~\eqref{eq:ipmvp} hora a hora, a energia evitada pela
+D é de 479,9~MWh/ano. A incerteza da economia foi estimada pela expressão de Reddy e Claridge (2000),
+adotada pela ASHRAE Guideline~14, corrigindo a autocorrelação dos resíduos: 1,2\,\% a 95\,\% de
+confiança ($\pm$5,7~MWh). A curva CUSUM (Figura~\ref{fig:ide}b) cresce de forma praticamente linear,
+sem patamares: a economia é contínua e verificável ao longo do ano.
+
+\subsection{Normalização: por que comparar ``antes e depois'' não basta}
+Para demonstrar o papel da normalização, simulou-se um \emph{ano de verificação} hipotético, 1,5~°C mais
+quente e com produção 8\,\% maior, em que a estratégia D já está implantada. A nova carga foi gerada pelo
+modelo $Q_{carga}(T,P)$ acima e as estratégias A e D foram simuladas novamente.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figuras/fig10_normalizacao.png}
+\caption{Economia no ano de verificação hipotético (+1,5~°C; +8\,\% de produção) calculada de três formas.}
+\label{fig:norm}
+\end{figure}
+
+A comparação ingênua (consumo do ano-base, 3.892,5~MWh, menos o consumo medido no novo ano,
+3.738,2~MWh) indica apenas 154,3~MWh de economia: o aumento de carga mascara o ganho e a economia
+seria subestimada em 69\,\%. Com a linha de base ajustada às novas condições (Eq.~\ref{eq:baseline}
+avaliada com as novas $T$ e $P$: 4.239,1~MWh), a economia é de 500,9~MWh, praticamente igual à
+economia ``real'' obtida simulando a estratégia A no novo ano (499,6~MWh; erro de 0,25\,\%). Esse é o
+sentido do termo ``ajustes'' do IPMVP: separar o efeito da AEE das variações de clima e de produção, que
+não dependem da equipe de engenharia.
+
+\subsection{Análise de sensibilidade}
+\begin{table}[H]
+\centering\small
+\caption{Sensibilidade da Estratégia D frente à Sequencial (A). Custos e economias em \Rs/ano.}
+\label{tab:sens}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Cenário & MWh A & MWh D & Custo A & Custo D & Econ. (MWh) & Econ. (\Rs) & Econ. (\%)\\
+\midrule
+Base & 3.892,5 & 3.412,5 & 2.784.630 & 2.448.074 & 479,9 & 336.556 & 12,1 \\
+(a) Tarifa +10 \% & 3.892,5 & 3.412,5 & 3.063.093 & 2.692.881 & 479,9 & 370.212 & 12,1 \\
+(b) COP Chiller 1 −10 \% & 4.086,3 & 3.413,1 & 2.919.472 & 2.448.408 & 673,3 & 471.064 & 16,1 \\
+(a) + (b) combinados & 4.086,3 & 3.413,1 & 3.211.419 & 2.693.249 & 673,3 & 518.170 & 16,1 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig09_sensibilidade.png}
+\caption{(a) Economia anual da D frente à A em cada cenário. (b) Custo anual das duas estratégias.}
+\label{fig:sens}
+\end{figure}
+
+\paragraph{(a) Tarifa +10\,\%.} Como a D minimiza energia, o despacho não muda e todos os custos sobem
+10\,\%. A economia percentual é a mesma, mas a absoluta sobe para \Rs~370.212/ano. Do ponto de vista
+de risco, a conta da operação atual aumentaria \Rs~278.463/ano, contra \Rs~244.807/ano com a D: a
+otimização reduz a exposição a reajustes tarifários em \Rs~33.656/ano para cada 10\,\% de aumento,
+porque há menos kWh expostos à tarifa.
+
+\paragraph{(b) COP do Chiller 1 $-10\,\%$.} A degradação (incrustação nos trocadores, desgaste mecânico)
+eleva o consumo da Sequencial para 4.086,3~MWh/ano (+193,9~MWh; 5,0\,\%), porque ela depende do
+C1 nas 8.760~h. A Igualitária, que usa o C1 em parte do tempo, perde 28,0~MWh. A D re-otimiza
+automaticamente, reduz o uso do C1 a 18~h e praticamente não sente a falha (+0,52~MWh). A
+economia sobe para 673,3~MWh/ano (16,5\,\%) e \Rs~471.064/ano; com os dois riscos combinados,
+\Rs~518.170/ano (16,1\,\%). A estratégia otimizada é, portanto, também uma \emph{proteção}: quanto
+pior o cenário, maior o seu valor.
+
+% =========================================================================== SEÇÃO 5
+\section{Conclusões técnicas e recomendações de automação}
+\subsection{Conclusões}
+\begin{enumerate}
+\item A operação Sequencial atual é a menos eficiente porque prioriza a menor e pior máquina (C1, sempre a
+100\,\%) e coloca a melhor (C3) para trabalhar em carga baixíssima. Isso é uma consequência direta da forma
+das curvas COP $\times$ PLR, que penalizam fortemente cargas baixas.
+\item A estratégia otimizada (Nelder--Mead adaptativo + programação dinâmica) reduz o consumo em
+479,9~MWh/ano (12,3\,\%) e o custo em \Rs~336.556/ano (12,1\,\%), respeitando em todas as horas
+$\PLR\ge 20\,\%$ e $\le 2$ partidas/dia, \textbf{sem investimento em novos chillers}.
+\item A maior parte do ganho vem de escolher as máquinas certas e de dividir a carga igualando as
+potências marginais (Eq.~\ref{eq:kkt}), e não de forçar cada máquina ao seu COP máximo. Por isso a regra
+Proporcional (C) chega perto da ótima (12,1\,\%), e a Igualitária (B) fica atrás (9,9\,\%).
+\item O limite de partidas custa apenas 0,04~MWh/ano quando é planejado com programação dinâmica;
+sem previsão de carga (otimização hora a hora com intertravamento) a economia cai para 11,9\,\%.
+\item A linha de base ($R^2=0,9828$; CV(RMSE) $=4,08\,\%$) atende aos critérios do IPMVP e permite
+comprovar a economia normalizada (479,9~MWh $\pm$ 1,2\,\%), mesmo que o clima ou a produção mudem.
+\item A solução é robusta: a economia cresce com o aumento da tarifa e com a degradação do Chiller 1.
+\end{enumerate}
+
+\subsection{Recomendações de automação}
+\begin{enumerate}
+\item \textbf{Supervisório de despacho no CLP/BMS da CAG.} Como as curvas são fixas, a divisão ótima de
+carga para cada combinação pode ser pré-calculada (tabela carga $\times$ combinação) e consultada pelo CLP em
+milissegundos; o otimizador completo roda num computador de supervisão.
+\item \textbf{Planejamento diário com previsão de carga.} Executar a programação dinâmica às 0h (ou em
+horizonte móvel a cada hora, no estilo MPC) usando a previsão de temperatura e o programa de produção,
+com o modelo $Q_{carga}(T,P)$ ($R^2=0,990$) como previsor.
+\item \textbf{Custo de partida no otimizador.} Incluir 20~kWh por partida reduz as partidas em 59\,\%
+com perda de apenas 1,6~MWh/ano, preservando compressores e evitando picos de corrente.
+\item \textbf{Medição para M\&V (Opção B).} Medidores de energia por chiller, vazão e temperaturas de
+entrada/saída da água gelada (para calcular o COP real de cada máquina), temperatura externa e produção;
+relatório mensal com IDE e CUSUM.
+\item \textbf{Manutenção orientada por dados.} Recalibrar as curvas COP $\times$ PLR periodicamente: a queda do
+COP medido sinaliza incrustação (cenário b). A D concentra horas no C3 (8.520~h/ano), o que exige plano
+de manutenção preventiva dessa máquina. Sem o C3, C1+C2 somam 2.813~kWt, abaixo da carga em 3.445~h do
+ano -- um risco de confiabilidade da instalação que independe da estratégia e deve ser considerado.
+\item \textbf{Próximos passos.} Incluir a temperatura da água de condensação nas curvas de COP e otimizar
+em conjunto bombas e torres (a fronteira atual considera só os chillers); avaliar tarifa de demanda e
+termoacumulação para deslocar carga da ponta.
+\end{enumerate}
+
+% =========================================================================== REFERÊNCIAS
+\section*{Referências}
+\addcontentsline{toc}{section}{Referências}
+\small
+\begin{itemize}[leftmargin=*,label={}]
+\item ABNT. \textbf{NBR ISO 50001:2018} -- Sistemas de gestão da energia: requisitos com orientações para uso. Rio de Janeiro: ABNT, 2018.
+\item ASHRAE. \textbf{Guideline 14-2014}: Measurement of Energy, Demand, and Water Savings. Atlanta: ASHRAE, 2014.
+\item BELLMAN, R. \textbf{Dynamic Programming}. Princeton: Princeton University Press, 1957.
+\item ÇENGEL, Y. A.; BOLES, M. A. \textbf{Termodinâmica}. 7. ed. Porto Alegre: AMGH, 2013.
+\item EFFICIENCY VALUATION ORGANIZATION (EVO). \textbf{Protocolo Internacional de Medição e Verificação de Performance}: conceitos e opções para a determinação de economias de energia e de água -- Volume 1. EVO 10000-1:2012 (Br), 2012.
+\item GAO, F.; HAN, L. Implementing the Nelder-Mead simplex algorithm with adaptive parameters. \textbf{Computational Optimization and Applications}, v. 51, n. 1, p. 259--277, 2012.
+\item HALLIDAY, D.; RESNICK, R.; WALKER, J. \textbf{Fundamentos de Física}: gravitação, ondas e termodinâmica. v. 2. Rio de Janeiro: LTC.
+\item ISO. \textbf{ISO 50006:2014} -- Energy management systems: measuring energy performance using energy baselines (EnB) and energy performance indicators (EnPI). Genebra: ISO, 2014.
+\item NELDER, J. A.; MEAD, R. A simplex method for function minimization. \textbf{The Computer Journal}, v. 7, n. 4, p. 308--313, 1965.
+\item REDDY, T. A.; CLARIDGE, D. E. Uncertainty of ``measured'' energy savings from statistical baseline models. \textbf{HVAC\&R Research}, v. 6, n. 1, p. 3--20, 2000.
+\item SEABOLD, S.; PERKTOLD, J. Statsmodels: econometric and statistical modeling with Python. In: \textbf{Proceedings of the 9th Python in Science Conference}, 2010.
+\item VIRTANEN, P. et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. \textbf{Nature Methods}, v. 17, p. 261--272, 2020.
+\end{itemize}
+\normalsize
+
+% =========================================================================== APÊNDICES
+\appendix
+\section{Como executar o código}
+\begin{enumerate}
+\item Instale as dependências: \texttt{pip install numpy pandas scipy matplotlib statsmodels openpyxl}.
+\item Coloque \texttt{cag\_otimizacao.py} e \texttt{Dados\_CAG\_8760h\_Completo.xlsx} na mesma pasta.
+\item Execute \texttt{python cag\_otimizacao.py} (ou informe o caminho da planilha como argumento).
+O tempo de execução é de aproximadamente 102~s; o resultado é determinístico.
+\item Os resultados ficam na pasta \texttt{resultados/}: \texttt{Resultados\_CAG.xlsx} (totais anuais e
+mensais calculados por fórmulas sobre o despacho horário, partidas diárias, faixas de PLR, regressão, IDE,
+sensibilidade e validação do otimizador), as figuras deste relatório e \texttt{resumo.json}.
+\end{enumerate}
+O código está organizado em seções numeradas: (0) leitura de dados; (1) modelo termodinâmico;
+(2) estratégias A, B e C e intertravamento; (3) estratégia D -- Nelder--Mead, tabela de custos e
+programação dinâmica; (4) indicadores e verificação das restrições; (5) validação do otimizador;
+(6) agregações; (7) gráficos; (8) linha de base e IDE; (9) sensibilidade; (10) exportação; (11) programa principal.
+
+\section{Consumo mensal por estratégia}
+\begin{table}[H]
+\centering\small
+\caption{Consumo elétrico mensal (MWh/mês) e economia da D frente à A.}
+\label{tab:mensal}
+\begin{tabular}{lrrrrrr}
+\toprule
+Mês & A & B & C & D & Economia D (MWh) & Economia D (\%)\\
+\midrule
+Jan & 378,1 & 347,7 & 334,3 & 333,3 & 44,8 & 11,9 \\
+Fev & 338,8 & 310,7 & 298,7 & 298,0 & 40,9 & 12,1 \\
+Mar & 359,7 & 326,8 & 315,5 & 314,4 & 45,3 & 12,6 \\
+Abr & 328,4 & 294,3 & 287,2 & 285,8 & 42,7 & 13,0 \\
+Mai & 304,5 & 270,6 & 267,5 & 267,1 & 37,5 & 12,3 \\
+Jun & 282,1 & 250,7 & 248,5 & 247,8 & 34,3 & 12,2 \\
+Jul & 286,8 & 254,3 & 252,1 & 251,2 & 35,6 & 12,4 \\
+Ago & 279,6 & 249,4 & 247,4 & 246,7 & 32,9 & 11,8 \\
+Set & 293,7 & 260,7 & 258,2 & 257,7 & 36,0 & 12,2 \\
+Out & 325,5 & 290,1 & 284,8 & 284,2 & 41,4 & 12,7 \\
+Nov & 339,8 & 308,8 & 297,9 & 296,6 & 43,2 & 12,7 \\
+Dez & 375,3 & 343,7 & 330,6 & 329,8 & 45,4 & 12,1 \\
+\midrule
+Total & 3.892,5 & 3.507,8 & 3.422,5 & 3.412,5 & 479,9 & 12,3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

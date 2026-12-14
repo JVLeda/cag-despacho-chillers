@@ -1,0 +1,17 @@
+# Ambiente Python e caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.numba_cache/
+
+# Executável gerado pelo PyInstaller (gere com cag_desktop.spec)
+cag_desktop/build/
+cag_desktop/dist/
+
+# Diversos
+*.zip
+~$*.xlsx
+Thumbs.db
+desktop.ini

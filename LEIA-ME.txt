@@ -1,0 +1,11 @@
+TRABALHO FINAL – Otimização Energética e Despacho de uma CAG (Física Geral II – UNIFESSPA)
+
+cag_otimizacao.py ............ código-fonte comentado (Python). Rode: python cag_otimizacao.py
+Dados_CAG_8760h_Completo.xlsx  planilha do docente (entrada do código)
+resultados/ .................. saídas geradas pelo código: Resultados_CAG.xlsx, figuras e resumo.json
+relatorio/ ................... Relatório técnico (PDF) e o fonte LaTeX editável (compilar com XeLaTeX)
+
+Dependências: pip install numpy pandas scipy matplotlib statsmodels openpyxl
+Tempo de execução: ~1 a 2 minutos. O pitch executivo (5 slides) está no link do Claude e pode
+ser exportado em PDF ou PowerPoint pelo botão Exportar.
+Antes de entregar: preencher os nomes da equipe na capa (Relatorio_Tecnico_CAG.tex, linhas da "Equipe").

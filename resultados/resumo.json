@@ -1,0 +1,1078 @@
+{
+ "parametros": {
+  "PLR_MIN": 0.2,
+  "MAX_PARTIDAS": 2,
+  "KWT_POR_TR": 3.51685,
+  "TARIFA_PONTA": 1.45,
+  "TARIFA_FP": 0.62
+ },
+ "chillers": [
+  {
+   "nome": "Chiller 1",
+   "cap_TR": 300.0,
+   "cap_kWt": 1055.0549999999998,
+   "a": -3.2,
+   "b": 4.8,
+   "c": 3.6
+  },
+  {
+   "nome": "Chiller 2",
+   "cap_TR": 500.0,
+   "cap_kWt": 1758.425,
+   "a": -3.8,
+   "b": 5.9,
+   "c": 3.7
+  },
+  {
+   "nome": "Chiller 3",
+   "cap_TR": 700.0,
+   "cap_kWt": 2461.795,
+   "a": -4.2,
+   "b": 6.7,
+   "c": 3.8
+  }
+ ],
+ "carga": {
+  "media": 2446.0134794520545,
+  "min": 570.87,
+  "max": 4264.67,
+  "total_MWht": 21427.07808,
+  "horas_ponta": 783,
+  "T_media": 24.999339041095894,
+  "T_min": 11.19,
+  "T_max": 38.81,
+  "P_media": 71.7638105022831,
+  "P_min": 20.0,
+  "P_max": 116.44,
+  "corr": [
+   [
+    1.0,
+    0.38408134300307706,
+    0.7911290420127671
+   ],
+   [
+    0.38408134300307706,
+    1.0,
+    0.8607031054206978
+   ],
+   [
+    0.7911290420127671,
+    0.8607031054206978,
+    1.0
+   ]
+  ],
+  "horas_acima": {
+   "1055": 8466,
+   "1758": 6564,
+   "2461": 4398,
+   "2813": 3445,
+   "3516": 821,
+   "4220": 1,
+   "3165": 2029
+  }
+ },
+ "tabela_anual": [
+  {
+   "Estratégia": "A – Sequencial",
+   "Consumo (MWh/ano)": 3892.4766177108336,
+   "Custo (R$/ano)": 2784629.9310562173,
+   "Economia energia (MWh/ano)": 0.0,
+   "Economia energia (%)": 0.0,
+   "Economia financeira (R$/ano)": 0.0,
+   "Economia financeira (%)": 0.0,
+   "COP médio do sistema": 5.504741629662317,
+   "Consumo na ponta (MWh)": 447.34268442831376,
+   "Custo na ponta (R$)": 648646.8924210549,
+   "Partidas no ano (C1/C2/C3)": "1/193/394",
+   "Horas ligado (C1/C2/C3)": "8760/7719/3800"
+  },
+  {
+   "Estratégia": "B – Igualitária",
+   "Consumo (MWh/ano)": 3507.7898758225933,
+   "Custo (R$/ano)": 2522939.0519289793,
+   "Economia energia (MWh/ano)": 384.68674188824025,
+   "Economia energia (%)": 9.8828273017212,
+   "Economia financeira (R$/ano)": 261690.87912723795,
+   "Economia financeira (%)": 9.397689660973295,
+   "COP médio do sistema": 6.108426912252048,
+   "Consumo na ponta (MWh)": 419.40883002285716,
+   "Custo na ponta (R$)": 608142.8035331429,
+   "Partidas no ano (C1/C2/C3)": "242/393/63",
+   "Horas ligado (C1/C2/C3)": "1271/4675/8696"
+  },
+  {
+   "Estratégia": "C – Proporcional",
+   "Consumo (MWh/ano)": 3422.488387666454,
+   "Custo (R$/ano)": 2454878.526661324,
+   "Economia energia (MWh/ano)": 469.98823004437963,
+   "Economia energia (%)": 12.07427240297155,
+   "Economia financeira (R$/ano)": 329751.40439489344,
+   "Economia financeira (%)": 11.841839402689242,
+   "COP médio do sistema": 6.260672251574698,
+   "Consumo na ponta (MWh)": 401.12738109412356,
+   "Custo na ponta (R$)": 581634.7025864793,
+   "Partidas no ano (C1/C2/C3)": "1/395/63",
+   "Horas ligado (C1/C2/C3)": "1/4616/8696"
+  },
+  {
+   "Estratégia": "D – Otimizada",
+   "Consumo (MWh/ano)": 3412.543680630265,
+   "Custo (R$/ano)": 2448073.7568506664,
+   "Economia energia (MWh/ano)": 479.93293708056854,
+   "Economia energia (%)": 12.329757740788105,
+   "Economia financeira (R$/ano)": 336556.1742055509,
+   "Economia financeira (%)": 12.086208312710848,
+   "COP médio do sistema": 6.278916868264853,
+   "Consumo na ponta (MWh)": 400.35743959024256,
+   "Custo na ponta (R$)": 580518.2874058518,
+   "Partidas no ano (C1/C2/C3)": "238/499/90",
+   "Horas ligado (C1/C2/C3)": "305/4336/8520"
+  }
+ ],
+ "mensal_MWh": {
+  "A – Sequencial": [
+   378.075,
+   338.82,
+   359.749,
+   328.442,
+   304.519,
+   282.127,
+   286.828,
+   279.626,
+   293.666,
+   325.537,
+   339.813,
+   375.276
+  ],
+  "B – Igualitária": [
+   347.658,
+   310.667,
+   326.849,
+   294.328,
+   270.644,
+   250.734,
+   254.272,
+   249.366,
+   260.737,
+   290.095,
+   308.765,
+   343.675
+  ],
+  "C – Proporcional": [
+   334.255,
+   298.702,
+   315.455,
+   287.172,
+   267.479,
+   248.506,
+   252.114,
+   247.388,
+   258.163,
+   284.751,
+   297.888,
+   330.617
+  ],
+  "D – Otimizada": [
+   333.259,
+   297.964,
+   314.4,
+   285.789,
+   267.054,
+   247.781,
+   251.219,
+   246.745,
+   257.692,
+   284.183,
+   296.617,
+   329.84
+  ]
+ },
+ "mensal_R$": {
+  "A – Sequencial": [
+   269508.96,
+   241924.87,
+   256989.25,
+   235713.5,
+   216866.83,
+   202584.12,
+   206365.88,
+   199289.2,
+   211050.98,
+   233016.88,
+   242558.59,
+   268760.87
+  ],
+  "B – Igualitária": [
+   248900.48,
+   222917.72,
+   234723.46,
+   212249.02,
+   193925.0,
+   181127.38,
+   184031.6,
+   179023.8,
+   188426.26,
+   208528.51,
+   221782.58,
+   247303.24
+  ],
+  "C – Proporcional": [
+   238398.54,
+   213457.62,
+   225565.75,
+   206439.96,
+   191420.96,
+   179380.93,
+   182339.16,
+   177458.27,
+   186408.52,
+   204255.31,
+   212842.96,
+   236910.55
+  ],
+  "D – Otimizada": [
+   237739.66,
+   212962.35,
+   224868.07,
+   205536.31,
+   191107.7,
+   178847.21,
+   181700.97,
+   176996.32,
+   186062.93,
+   203854.27,
+   212013.21,
+   236384.76
+  ]
+ },
+ "faixas": [
+  {
+   "Estratégia": "A – Sequencial",
+   "Chiller": "Chiller 1",
+   "Horas ligado": 8760,
+   "PLR P5": 0.8548367146736426,
+   "PLR P25": 1.0,
+   "PLR mediana": 1.0,
+   "PLR P75": 1.0,
+   "PLR P95": 1.0,
+   "COP médio ponderado": 5.21182447897877,
+   "Energia elétrica (MWh)": 1744.7067361297147
+  },
+  {
+   "Estratégia": "A – Sequencial",
+   "Chiller": "Chiller 2",
+   "Horas ligado": 7719,
+   "PLR P5": 0.2,
+   "PLR P25": 0.4131708773476266,
+   "PLR mediana": 0.7455114662268794,
+   "PLR P75": 0.9487126263559722,
+   "PLR P95": 1.0,
+   "COP médio ponderado": 5.7720882078496425,
+   "Energia elétrica (MWh)": 1585.343396442837
+  },
+  {
+   "Estratégia": "A – Sequencial",
+   "Chiller": "Chiller 3",
+   "Horas ligado": 3800,
+   "PLR P5": 0.2,
+   "PLR P25": 0.2,
+   "PLR mediana": 0.23486724117970842,
+   "PLR P75": 0.37813465377905164,
+   "PLR P95": 0.8311063675082613,
+   "COP médio ponderado": 5.659816818934748,
+   "Energia elétrica (MWh)": 562.4264851382817
+  },
+  {
+   "Estratégia": "B – Igualitária",
+   "Chiller": "Chiller 1",
+   "Horas ligado": 1271,
+   "PLR P5": 0.7830357975018681,
+   "PLR P25": 1.0,
+   "PLR mediana": 1.0,
+   "PLR P75": 1.0000000000000002,
+   "PLR P95": 1.0000000000000002,
+   "COP médio ponderado": 5.215651587655554,
+   "Energia elétrica (MWh)": 251.57671953629762
+  },
+  {
+   "Estratégia": "B – Igualitária",
+   "Chiller": "Chiller 2",
+   "Horas ligado": 4675,
+   "PLR P5": 0.5970460307756468,
+   "PLR P25": 0.7324601561056059,
+   "PLR mediana": 0.8065115088786841,
+   "PLR P75": 0.888475482320827,
+   "PLR P95": 0.9731580818061619,
+   "COP médio ponderado": 5.939266661986046,
+   "Energia elétrica (MWh)": 1112.2193702711688
+  },
+  {
+   "Estratégia": "B – Igualitária",
+   "Chiller": "Chiller 3",
+   "Horas ligado": 8696,
+   "PLR P5": 0.4084352068307881,
+   "PLR P25": 0.5359953306428846,
+   "PLR mediana": 0.6127815273002016,
+   "PLR P75": 0.7005858530056321,
+   "PLR P95": 0.9113939219147005,
+   "COP médio ponderado": 6.300939034797814,
+   "Energia elétrica (MWh)": 2143.9937860151276
+  },
+  {
+   "Estratégia": "C – Proporcional",
+   "Chiller": "Chiller 1",
+   "Horas ligado": 1,
+   "PLR P5": 0.8084261010089522,
+   "PLR P25": 0.8084261010089522,
+   "PLR mediana": 0.8084261010089522,
+   "PLR P75": 0.8084261010089522,
+   "PLR P95": 0.8084261010089522,
+   "COP médio ponderado": 5.389076450306853,
+   "Energia elétrica (MWh)": 0.15827090371884292
+  },
+  {
+   "Estratégia": "C – Proporcional",
+   "Chiller": "Chiller 2",
+   "Horas ligado": 4616,
+   "PLR P5": 0.5914288828544483,
+   "PLR P25": 0.6699911379027633,
+   "PLR mediana": 0.7382221779907208,
+   "PLR P75": 0.8109494291766779,
+   "PLR P95": 0.8970213638151565,
+   "COP médio ponderado": 5.952380944799255,
+   "Energia elétrica (MWh)": 1008.0382473239638
+  },
+  {
+   "Estratégia": "C – Proporcional",
+   "Chiller": "Chiller 3",
+   "Horas ligado": 8696,
+   "PLR P5": 0.47433783072920366,
+   "PLR P25": 0.6353979007187844,
+   "PLR mediana": 0.7281385804531517,
+   "PLR P75": 0.8199596229580448,
+   "PLR P95": 0.9278006495260572,
+   "COP médio ponderado": 6.389450126668382,
+   "Energia elétrica (MWh)": 2414.2918694387713
+  },
+  {
+   "Estratégia": "D – Otimizada",
+   "Chiller": "Chiller 1",
+   "Horas ligado": 305,
+   "PLR P5": 0.2,
+   "PLR P25": 0.2,
+   "PLR mediana": 0.41962890625000004,
+   "PLR P75": 0.45625000000000004,
+   "PLR P95": 0.484775390625,
+   "COP médio ponderado": 4.9127923335719785,
+   "Energia elétrica (MWh)": 22.05967035108216
+  },
+  {
+   "Estratégia": "D – Otimizada",
+   "Chiller": "Chiller 2",
+   "Horas ligado": 4336,
+   "PLR P5": 0.4888892048281843,
+   "PLR P25": 0.5925354003906249,
+   "PLR mediana": 0.6750854492187499,
+   "PLR P75": 0.75841064453125,
+   "PLR P95": 0.8503845214843749,
+   "COP médio ponderado": 5.916376620549421,
+   "Energia elétrica (MWh)": 867.7658558087096
+  },
+  {
+   "Estratégia": "D – Otimizada",
+   "Chiller": "Chiller 3",
+   "Horas ligado": 8520,
+   "PLR P5": 0.532268527639385,
+   "PLR P25": 0.7148937936984638,
+   "PLR mediana": 0.783104234358688,
+   "PLR P75": 0.8584782648433358,
+   "PLR P95": 0.9455284241423924,
+   "COP médio ponderado": 6.415569591283804,
+   "Energia elétrica (MWh)": 2522.7181544704736
+  }
+ ],
+ "eventos": {
+  "A": {
+   "horas_com_trava_ativa": 799,
+   "liberacoes_forcadas": 0,
+   "violacoes": 0
+  },
+  "B": {
+   "horas_com_trava_ativa": 664,
+   "liberacoes_forcadas": 0,
+   "violacoes": 0
+  },
+  "C": {
+   "horas_com_trava_ativa": 218,
+   "liberacoes_forcadas": 0,
+   "violacoes": 0
+  }
+ },
+ "eventos_D_tempo_real": {
+  "horas_com_trava_ativa": 917,
+  "liberacoes_forcadas": 1,
+  "violacoes": 0
+ },
+ "combos_D": {
+  "C1": 3,
+  "C2": 237,
+  "C1+C2": 0,
+  "C3": 4122,
+  "C1+C3": 299,
+  "C2+C3": 4096,
+  "C1+C2+C3": 3
+ },
+ "combos_A": {
+  "C1": 275,
+  "C2": 0,
+  "C1+C2": 4685,
+  "C3": 0,
+  "C1+C3": 766,
+  "C2+C3": 0,
+  "C1+C2+C3": 3034
+ },
+ "combos_B": {
+  "C1": 0,
+  "C2": 64,
+  "C1+C2": 0,
+  "C3": 4057,
+  "C1+C3": 28,
+  "C2+C3": 3368,
+  "C1+C2+C3": 1243
+ },
+ "combos_C": {
+  "C1": 0,
+  "C2": 64,
+  "C1+C2": 0,
+  "C3": 4144,
+  "C1+C3": 0,
+  "C2+C3": 4551,
+  "C1+C2+C3": 1
+ },
+ "variantes": [
+  {
+   "Variante": "A – Sequencial",
+   "Consumo (MWh/ano)": 3892.4766177108336,
+   "Custo (R$/ano)": 2784629.9310562173,
+   "Economia vs A (%)": 0.0,
+   "Máx. partidas/dia C1/C2/C3": "1/2/2",
+   "Partidas/ano C1/C2/C3": "1/193/394",
+   "Respeita ≤ 2 partidas/dia": "sim"
+  },
+  {
+   "Variante": "A sem intertravamento*",
+   "Consumo (MWh/ano)": 3914.5888583510973,
+   "Custo (R$/ano)": 2803254.9511231324,
+   "Economia vs A (%)": -0.005680763897117054,
+   "Máx. partidas/dia C1/C2/C3": "1/3/4",
+   "Partidas/ano C1/C2/C3": "1/108/423",
+   "Respeita ≤ 2 partidas/dia": "NÃO"
+  },
+  {
+   "Variante": "A com divisão ótima (mesmas máquinas)",
+   "Consumo (MWh/ano)": 3625.3598330030604,
+   "Custo (R$/ano)": 2589867.085037453,
+   "Economia vs A (%)": 0.06862386365852198,
+   "Máx. partidas/dia C1/C2/C3": "1/2/2",
+   "Partidas/ano C1/C2/C3": "1/193/394",
+   "Respeita ≤ 2 partidas/dia": "sim"
+  },
+  {
+   "Variante": "B – Igualitária",
+   "Consumo (MWh/ano)": 3507.7898758225933,
+   "Custo (R$/ano)": 2522939.0519289793,
+   "Economia vs A (%)": 0.09882827301721195,
+   "Máx. partidas/dia C1/C2/C3": "2/2/1",
+   "Partidas/ano C1/C2/C3": "242/393/63",
+   "Respeita ≤ 2 partidas/dia": "sim"
+  },
+  {
+   "Variante": "B sem intertravamento*",
+   "Consumo (MWh/ano)": 3482.269552806141,
+   "Custo (R$/ano)": 2501983.692340835,
+   "Economia vs A (%)": 0.10538459320172756,
+   "Máx. partidas/dia C1/C2/C3": "5/4/1",
+   "Partidas/ano C1/C2/C3": "280/413/1",
+   "Respeita ≤ 2 partidas/dia": "NÃO"
+  },
+  {
+   "Variante": "C – Proporcional",
+   "Consumo (MWh/ano)": 3422.488387666454,
+   "Custo (R$/ano)": 2454878.526661324,
+   "Economia vs A (%)": 0.12074272402971545,
+   "Máx. partidas/dia C1/C2/C3": "1/2/1",
+   "Partidas/ano C1/C2/C3": "1/395/63",
+   "Respeita ≤ 2 partidas/dia": "sim"
+  },
+  {
+   "Variante": "C sem intertravamento*",
+   "Consumo (MWh/ano)": 3417.604961202778,
+   "Custo (R$/ano)": 2451810.926746076,
+   "Economia vs A (%)": 0.1219973048386164,
+   "Máx. partidas/dia C1/C2/C3": "1/4/1",
+   "Partidas/ano C1/C2/C3": "1/413/1",
+   "Respeita ≤ 2 partidas/dia": "NÃO"
+  },
+  {
+   "Variante": "D tempo real (sem previsão)",
+   "Consumo (MWh/ano)": 3427.590921701491,
+   "Custo (R$/ano)": 2457750.781038834,
+   "Economia vs A (%)": 0.11943185320474499,
+   "Máx. partidas/dia C1/C2/C3": "2/2/2",
+   "Partidas/ano C1/C2/C3": "206/467/152",
+   "Respeita ≤ 2 partidas/dia": "sim"
+  },
+  {
+   "Variante": "D – Otimizada (programação dinâmica)",
+   "Consumo (MWh/ano)": 3412.543680630265,
+   "Custo (R$/ano)": 2448073.7568506664,
+   "Economia vs A (%)": 0.12329757740788097,
+   "Máx. partidas/dia C1/C2/C3": "2/2/2",
+   "Partidas/ano C1/C2/C3": "238/499/90",
+   "Respeita ≤ 2 partidas/dia": "sim"
+  },
+  {
+   "Variante": "D sem limite de partidas*",
+   "Consumo (MWh/ano)": 3412.4999776513355,
+   "Custo (R$/ano)": 2448045.006012138,
+   "Economia vs A (%)": 0.12330880495867244,
+   "Máx. partidas/dia C1/C2/C3": "4/4/3",
+   "Partidas/ano C1/C2/C3": "264/540/103",
+   "Respeita ≤ 2 partidas/dia": "NÃO"
+  }
+ ],
+ "validacao": {
+  "n": 200,
+  "max_abs_NM_exaustiva": 0.02185795467482876,
+  "min_NM_SLSQP": -1.2565692684390228,
+  "max_NM_SLSQP": 0.0004103789707414762,
+  "n_NM_melhor_SLSQP_01kW": 4
+ },
+ "regressao": {
+  "coef_h": [
+   {
+    "Termo": "β0 (intercepto)",
+    "Coeficiente": -139.54375004442346,
+    "Erro padrão": 0.9598624900520252,
+    "t": -145.3788969676897,
+    "p-valor": 0.0,
+    "IC95% inf": -141.42530601711,
+    "IC95% sup": -137.66219407173693
+   },
+   {
+    "Termo": "β1 · T_ext (kWh/°C)",
+    "Coeficiente": 14.296258123738848,
+    "Erro padrão": 0.04027213477484258,
+    "t": 354.991316046884,
+    "p-valor": 0.0,
+    "IC95% inf": 14.2173152787962,
+    "IC95% sup": 14.375200968681497
+   },
+   {
+    "Termo": "β2 · P_prod (kWh/t)",
+    "Coeficiente": 3.1560948403130116,
+    "Erro padrão": 0.007349213346358272,
+    "t": 429.4466212328615,
+    "p-valor": 0.0,
+    "IC95% inf": 3.1416886556670853,
+    "IC95% sup": 3.170501024958938
+   }
+  ],
+  "coef_d": [
+   {
+    "Termo": "β0 (kWh/dia)",
+    "Coeficiente": -3852.8129245589007,
+    "Erro padrão": 63.25990299774473,
+    "t": -60.9045025677048,
+    "p-valor": 2.545779491684303e-192,
+    "IC95% inf": -3977.2159790795804,
+    "IC95% sup": -3728.409870038221
+   },
+   {
+    "Termo": "β1 · T_média (kWh/dia/°C)",
+    "Coeficiente": 358.17843499288864,
+    "Erro padrão": 2.2990408428314097,
+    "t": 155.79472461731908,
+    "p-valor": 0.0,
+    "IC95% inf": 353.6572819439151,
+    "IC95% sup": 362.69958804186217
+   },
+   {
+    "Termo": "β2 · P_dia (kWh/t)",
+    "Coeficiente": 3.229870931581381,
+    "Erro padrão": 0.014713611709760658,
+    "t": 219.51584663871222,
+    "p-valor": 0.0,
+    "IC95% inf": 3.200936043081936,
+    "IC95% sup": 3.258805820080826
+   }
+  ],
+  "est_h": {
+   "n": 8760,
+   "R2": 0.9828392442043584,
+   "R2_ajustado": 0.9828353248813493,
+   "Erro padrão da estimativa": 18.114451711083646,
+   "CV(RMSE) %": 4.076648688577454,
+   "NMBE %": -1.7097682494862287e-13,
+   "F": 250767.60499335045,
+   "p(F)": 0.0,
+   "Durbin-Watson": 1.391727838434955,
+   "Autocorrelação lag-1 dos resíduos": 0.30411585997445206
+  },
+  "est_d": {
+   "n": 365,
+   "R2": 0.9950270294714064,
+   "R2_ajustado": 0.9949995544961103,
+   "Erro padrão da estimativa": 141.8339101353605,
+   "CV(RMSE) %": 1.3299855666147113,
+   "NMBE %": 4.477640064778214e-13,
+   "F": 36215.75702063498,
+   "p(F)": 0.0,
+   "Durbin-Watson": 2.0224909941722924,
+   "Autocorrelação lag-1 dos resíduos": -0.012500863023505627
+  }
+ },
+ "ide": {
+  "anual": {
+   "A – Sequencial": 0.9999999999999983,
+   "B – Igualitária": 0.9011717269827866,
+   "C – Proporcional": 0.879257275970283,
+   "D – Otimizada": 0.8767024225921176
+  },
+  "mensal": {
+   "A – Sequencial": [
+    1.003441564431112,
+    1.0027757700601427,
+    1.0061075089156484,
+    1.0051806816282491,
+    0.9920980326344014,
+    0.9944813514977695,
+    0.9998743080143027,
+    0.9883229339752837,
+    0.9939538305277182,
+    0.9986537770009222,
+    1.0044156689304793,
+    1.0052259834825261
+   ],
+   "B – Igualitária": [
+    0.9227107974720783,
+    0.9194529361888272,
+    0.9140970367118285,
+    0.9007763694297205,
+    0.8817378875699801,
+    0.8838253246498583,
+    0.8863865040482939,
+    0.8813695657188169,
+    0.8825002735724297,
+    0.8899286193368582,
+    0.9126437880213766,
+    0.9205800210936314
+   ],
+   "C – Proporcional": [
+    0.8871397987159783,
+    0.8840428900310695,
+    0.882230869334569,
+    0.8788751026764807,
+    0.8714246937585136,
+    0.8759704812014586,
+    0.8788634074425447,
+    0.8743789083484268,
+    0.8737874035807702,
+    0.8735330910129868,
+    0.8804933835084151,
+    0.8856011989822545
+   ],
+   "D – Otimizada": [
+    0.8844969357543331,
+    0.8818587987692464,
+    0.8792792593534239,
+    0.874644319575879,
+    0.8700399202362276,
+    0.8734142818111231,
+    0.8757432034160454,
+    0.8721070147019517,
+    0.8721959587496559,
+    0.871791003709425,
+    0.8767383850512257,
+    0.8835209004500623
+   ]
+  },
+  "intensidade": [
+   {
+    "Estratégia": "A – Sequencial",
+    "kWh_e por TR·h (= 3,517/COP)": 0.6388764880533979,
+    "kWh_e por t produzida": 6.191792809598155,
+    "IDE normalizado (anual)": 0.9999999999999983
+   },
+   {
+    "Estratégia": "B – Igualitária",
+    "kWh_e por TR·h (= 3,517/COP)": 0.5757374280677792,
+    "kWh_e por t produzida": 5.579868619345179,
+    "IDE normalizado (anual)": 0.9011717269827866
+   },
+   {
+    "Estratégia": "C – Proporcional",
+    "kWh_e por TR·h (= 3,517/COP)": 0.5617368005672927,
+    "kWh_e por t produzida": 5.444178879139669,
+    "IDE normalizado (anual)": 0.879257275970283
+   },
+   {
+    "Estratégia": "D – Otimizada",
+    "kWh_e por TR·h (= 3,517/COP)": 0.560104564813559,
+    "kWh_e por t produzida": 5.428359756363165,
+    "IDE normalizado (anual)": 0.8767024225921176
+   }
+  ],
+  "economia_MWh": 479.93293708057456,
+  "fracao": 0.1232975774078824,
+  "incerteza_relativa_95": 0.011944349352841367
+ },
+ "normalizacao": {
+  "dT": 1.5,
+  "dP": 0.08,
+  "modelo_carga": [
+   -970.3798571746523,
+   83.66604259086766,
+   18.46052435619612
+  ],
+  "R2_modelo_carga": 0.9896192354699449,
+  "E_A_ano_base_MWh": 3892.4766177108336,
+  "E_D_ano_novo_MWh": 3738.183299167553,
+  "E_base_ajustada_MWh": 4239.056018603626,
+  "E_A_ano_novo_MWh": 4237.819838675032,
+  "economia_ingenua_MWh": 154.29331854328046,
+  "economia_ipmvp_MWh": 500.8727194360737,
+  "economia_real_MWh": 499.63653950747846
+ },
+ "sensibilidade": [
+  {
+   "Cenário": "Base",
+   "Consumo A (MWh/ano)": 3892.4766177108336,
+   "Consumo D (MWh/ano)": 3412.543680630265,
+   "Custo A (R$/ano)": 2784629.9310562173,
+   "Custo D (R$/ano)": 2448073.7568506664,
+   "Economia D vs A (MWh/ano)": 479.93293708056854,
+   "Economia D vs A (%)": 12.329757740788105,
+   "Economia D vs A (R$/ano)": 336556.1742055509,
+   "Economia D vs A (R$ %)": 12.086208312710848,
+   "Horas C1 ligado em D": 305,
+   "Horas C1 ligado em A": 8760
+  },
+  {
+   "Cenário": "(a) Tarifa +10 %",
+   "Consumo A (MWh/ano)": 3892.4766177108336,
+   "Consumo D (MWh/ano)": 3412.543680630265,
+   "Custo A (R$/ano)": 3063092.9241618393,
+   "Custo D (R$/ano)": 2692881.1325357333,
+   "Economia D vs A (MWh/ano)": 479.93293708056854,
+   "Economia D vs A (%)": 12.329757740788105,
+   "Economia D vs A (R$/ano)": 370211.791626106,
+   "Economia D vs A (R$ %)": 12.08620831271085,
+   "Horas C1 ligado em D": 305,
+   "Horas C1 ligado em A": 8760
+  },
+  {
+   "Cenário": "(b) COP Chiller 1 −10 %",
+   "Consumo A (MWh/ano)": 4086.3329217252463,
+   "Consumo D (MWh/ano)": 3413.066911138823,
+   "Custo A (R$/ano)": 2919471.9013816915,
+   "Custo D (R$/ano)": 2448407.835045936,
+   "Economia D vs A (MWh/ano)": 673.2660105864234,
+   "Economia D vs A (%)": 16.476044010192176,
+   "Economia D vs A (R$/ano)": 471064.0663357554,
+   "Economia D vs A (R$ %)": 16.135249190540797,
+   "Horas C1 ligado em D": 18,
+   "Horas C1 ligado em A": 8760
+  },
+  {
+   "Cenário": "(a) + (b) combinados",
+   "Consumo A (MWh/ano)": 4086.3329217252463,
+   "Consumo D (MWh/ano)": 3413.066911138823,
+   "Custo A (R$/ano)": 3211419.091519861,
+   "Custo D (R$/ano)": 2693248.6185505297,
+   "Economia D vs A (MWh/ano)": 673.2660105864234,
+   "Economia D vs A (%)": 16.476044010192176,
+   "Economia D vs A (R$/ano)": 518170.4729693313,
+   "Economia D vs A (R$ %)": 16.135249190540808,
+   "Horas C1 ligado em D": 18,
+   "Horas C1 ligado em A": 8760
+  }
+ ],
+ "sens_detalhe": {
+  "Base": [
+   {
+    "Estratégia": "A – Sequencial",
+    "Consumo (MWh/ano)": 3892.4766177108336,
+    "Custo (R$/ano)": 2784629.9310562173,
+    "Economia energia (MWh/ano)": 0.0,
+    "Economia energia (%)": 0.0,
+    "Economia financeira (R$/ano)": 0.0,
+    "Economia financeira (%)": 0.0,
+    "COP médio do sistema": 5.504741629662317,
+    "Consumo na ponta (MWh)": 447.34268442831376,
+    "Custo na ponta (R$)": 648646.8924210549,
+    "Partidas no ano (C1/C2/C3)": "1/193/394",
+    "Horas ligado (C1/C2/C3)": "8760/7719/3800"
+   },
+   {
+    "Estratégia": "B – Igualitária",
+    "Consumo (MWh/ano)": 3507.7898758225933,
+    "Custo (R$/ano)": 2522939.0519289793,
+    "Economia energia (MWh/ano)": 384.68674188824025,
+    "Economia energia (%)": 9.8828273017212,
+    "Economia financeira (R$/ano)": 261690.87912723795,
+    "Economia financeira (%)": 9.397689660973295,
+    "COP médio do sistema": 6.108426912252048,
+    "Consumo na ponta (MWh)": 419.40883002285716,
+    "Custo na ponta (R$)": 608142.8035331429,
+    "Partidas no ano (C1/C2/C3)": "242/393/63",
+    "Horas ligado (C1/C2/C3)": "1271/4675/8696"
+   },
+   {
+    "Estratégia": "C – Proporcional",
+    "Consumo (MWh/ano)": 3422.488387666454,
+    "Custo (R$/ano)": 2454878.526661324,
+    "Economia energia (MWh/ano)": 469.98823004437963,
+    "Economia energia (%)": 12.07427240297155,
+    "Economia financeira (R$/ano)": 329751.40439489344,
+    "Economia financeira (%)": 11.841839402689242,
+    "COP médio do sistema": 6.260672251574698,
+    "Consumo na ponta (MWh)": 401.12738109412356,
+    "Custo na ponta (R$)": 581634.7025864793,
+    "Partidas no ano (C1/C2/C3)": "1/395/63",
+    "Horas ligado (C1/C2/C3)": "1/4616/8696"
+   },
+   {
+    "Estratégia": "D – Otimizada",
+    "Consumo (MWh/ano)": 3412.543680630265,
+    "Custo (R$/ano)": 2448073.7568506664,
+    "Economia energia (MWh/ano)": 479.93293708056854,
+    "Economia energia (%)": 12.329757740788105,
+    "Economia financeira (R$/ano)": 336556.1742055509,
+    "Economia financeira (%)": 12.086208312710848,
+    "COP médio do sistema": 6.278916868264853,
+    "Consumo na ponta (MWh)": 400.35743959024256,
+    "Custo na ponta (R$)": 580518.2874058518,
+    "Partidas no ano (C1/C2/C3)": "238/499/90",
+    "Horas ligado (C1/C2/C3)": "305/4336/8520"
+   }
+  ],
+  "(a) Tarifa +10 %": [
+   {
+    "Estratégia": "A – Sequencial",
+    "Consumo (MWh/ano)": 3892.4766177108336,
+    "Custo (R$/ano)": 3063092.9241618393,
+    "Economia energia (MWh/ano)": 0.0,
+    "Economia energia (%)": 0.0,
+    "Economia financeira (R$/ano)": 0.0,
+    "Economia financeira (%)": 0.0,
+    "COP médio do sistema": 5.504741629662317,
+    "Consumo na ponta (MWh)": 447.34268442831376,
+    "Custo na ponta (R$)": 713511.5816631605,
+    "Partidas no ano (C1/C2/C3)": "1/193/394",
+    "Horas ligado (C1/C2/C3)": "8760/7719/3800"
+   },
+   {
+    "Estratégia": "B – Igualitária",
+    "Consumo (MWh/ano)": 3507.7898758225933,
+    "Custo (R$/ano)": 2775232.9571218775,
+    "Economia energia (MWh/ano)": 384.68674188824025,
+    "Economia energia (%)": 9.8828273017212,
+    "Economia financeira (R$/ano)": 287859.96703996183,
+    "Economia financeira (%)": 9.397689660973297,
+    "COP médio do sistema": 6.108426912252048,
+    "Consumo na ponta (MWh)": 419.40883002285716,
+    "Custo na ponta (R$)": 668957.0838864573,
+    "Partidas no ano (C1/C2/C3)": "242/393/63",
+    "Horas ligado (C1/C2/C3)": "1271/4675/8696"
+   },
+   {
+    "Estratégia": "C – Proporcional",
+    "Consumo (MWh/ano)": 3422.488387666454,
+    "Custo (R$/ano)": 2700366.3793274565,
+    "Economia energia (MWh/ano)": 469.98823004437963,
+    "Economia energia (%)": 12.07427240297155,
+    "Economia financeira (R$/ano)": 362726.54483438283,
+    "Economia financeira (%)": 11.841839402689244,
+    "COP médio do sistema": 6.260672251574698,
+    "Consumo na ponta (MWh)": 401.12738109412356,
+    "Custo na ponta (R$)": 639798.1728451272,
+    "Partidas no ano (C1/C2/C3)": "1/395/63",
+    "Horas ligado (C1/C2/C3)": "1/4616/8696"
+   },
+   {
+    "Estratégia": "D – Otimizada",
+    "Consumo (MWh/ano)": 3412.543680630265,
+    "Custo (R$/ano)": 2692881.1325357333,
+    "Economia energia (MWh/ano)": 479.93293708056854,
+    "Economia energia (%)": 12.329757740788105,
+    "Economia financeira (R$/ano)": 370211.791626106,
+    "Economia financeira (%)": 12.08620831271085,
+    "COP médio do sistema": 6.278916868264853,
+    "Consumo na ponta (MWh)": 400.35743959024256,
+    "Custo na ponta (R$)": 638570.116146437,
+    "Partidas no ano (C1/C2/C3)": "238/499/90",
+    "Horas ligado (C1/C2/C3)": "305/4336/8520"
+   }
+  ],
+  "(b) COP Chiller 1 −10 %": [
+   {
+    "Estratégia": "A – Sequencial",
+    "Consumo (MWh/ano)": 4086.3329217252463,
+    "Custo (R$/ano)": 2919471.9013816915,
+    "Economia energia (MWh/ano)": 0.0,
+    "Economia energia (%)": 0.0,
+    "Economia financeira (R$/ano)": 0.0,
+    "Economia financeira (%)": 0.0,
+    "COP médio do sistema": 5.243595783907275,
+    "Consumo na ponta (MWh)": 464.994566159083,
+    "Custo na ponta (R$)": 674242.1209306703,
+    "Partidas no ano (C1/C2/C3)": "1/193/394",
+    "Horas ligado (C1/C2/C3)": "8760/7719/3800"
+   },
+   {
+    "Estratégia": "B – Igualitária",
+    "Consumo (MWh/ano)": 3535.74284465996,
+    "Custo (R$/ano)": 2545741.7450241465,
+    "Economia energia (MWh/ano)": 550.5900770652861,
+    "Economia energia (%)": 13.47394075842522,
+    "Economia financeira (R$/ano)": 373730.15635754494,
+    "Economia financeira (%)": 12.801293144170032,
+    "COP médio do sistema": 6.060134750003485,
+    "Consumo na ponta (MWh)": 426.0014232951461,
+    "Custo na ponta (R$)": 617702.0637779618,
+    "Partidas no ano (C1/C2/C3)": "242/393/63",
+    "Horas ligado (C1/C2/C3)": "1271/4675/8696"
+   },
+   {
+    "Estratégia": "C – Proporcional",
+    "Consumo (MWh/ano)": 3422.5059733224225,
+    "Custo (R$/ano)": 2454889.4297680245,
+    "Economia energia (MWh/ano)": 663.8269484028237,
+    "Economia energia (%)": 16.24505298806042,
+    "Economia financeira (R$/ano)": 464582.471613667,
+    "Economia financeira (%)": 15.913236616313903,
+    "COP médio do sistema": 6.2606400827401645,
+    "Consumo na ponta (MWh)": 401.12738109412356,
+    "Custo na ponta (R$)": 581634.7025864793,
+    "Partidas no ano (C1/C2/C3)": "1/395/63",
+    "Horas ligado (C1/C2/C3)": "1/4616/8696"
+   },
+   {
+    "Estratégia": "D – Otimizada",
+    "Consumo (MWh/ano)": 3413.066911138823,
+    "Custo (R$/ano)": 2448407.835045936,
+    "Economia energia (MWh/ano)": 673.2660105864234,
+    "Economia energia (%)": 16.476044010192176,
+    "Economia financeira (R$/ano)": 471064.0663357554,
+    "Economia financeira (%)": 16.135249190540797,
+    "COP médio do sistema": 6.277954296785386,
+    "Consumo na ponta (MWh)": 400.3690965540553,
+    "Custo na ponta (R$)": 580535.1900033803,
+    "Partidas no ano (C1/C2/C3)": "17/475/81",
+    "Horas ligado (C1/C2/C3)": "18/4614/8529"
+   }
+  ],
+  "(a) + (b) combinados": [
+   {
+    "Estratégia": "A – Sequencial",
+    "Consumo (MWh/ano)": 4086.3329217252463,
+    "Custo (R$/ano)": 3211419.091519861,
+    "Economia energia (MWh/ano)": 0.0,
+    "Economia energia (%)": 0.0,
+    "Economia financeira (R$/ano)": 0.0,
+    "Economia financeira (%)": 0.0,
+    "COP médio do sistema": 5.243595783907275,
+    "Consumo na ponta (MWh)": 464.994566159083,
+    "Custo na ponta (R$)": 741666.3330237374,
+    "Partidas no ano (C1/C2/C3)": "1/193/394",
+    "Horas ligado (C1/C2/C3)": "8760/7719/3800"
+   },
+   {
+    "Estratégia": "B – Igualitária",
+    "Consumo (MWh/ano)": 3535.74284465996,
+    "Custo (R$/ano)": 2800315.919526561,
+    "Economia energia (MWh/ano)": 550.5900770652861,
+    "Economia energia (%)": 13.47394075842522,
+    "Economia financeira (R$/ano)": 411103.17199329985,
+    "Economia financeira (%)": 12.801293144170044,
+    "COP médio do sistema": 6.060134750003485,
+    "Consumo na ponta (MWh)": 426.0014232951461,
+    "Custo na ponta (R$)": 679472.270155758,
+    "Partidas no ano (C1/C2/C3)": "242/393/63",
+    "Horas ligado (C1/C2/C3)": "1271/4675/8696"
+   },
+   {
+    "Estratégia": "C – Proporcional",
+    "Consumo (MWh/ano)": 3422.5059733224225,
+    "Custo (R$/ano)": 2700378.372744827,
+    "Economia energia (MWh/ano)": 663.8269484028237,
+    "Economia energia (%)": 16.24505298806042,
+    "Economia financeira (R$/ano)": 511040.71877503395,
+    "Economia financeira (%)": 15.913236616313908,
+    "COP médio do sistema": 6.2606400827401645,
+    "Consumo na ponta (MWh)": 401.12738109412356,
+    "Custo na ponta (R$)": 639798.1728451272,
+    "Partidas no ano (C1/C2/C3)": "1/395/63",
+    "Horas ligado (C1/C2/C3)": "1/4616/8696"
+   },
+   {
+    "Estratégia": "D – Otimizada",
+    "Consumo (MWh/ano)": 3413.066911138823,
+    "Custo (R$/ano)": 2693248.6185505297,
+    "Economia energia (MWh/ano)": 673.2660105864234,
+    "Economia energia (%)": 16.476044010192176,
+    "Economia financeira (R$/ano)": 518170.4729693313,
+    "Economia financeira (%)": 16.135249190540808,
+    "COP médio do sistema": 6.277954296785386,
+    "Consumo na ponta (MWh)": 400.3690965540553,
+    "Custo na ponta (R$)": 638588.7090037183,
+    "Partidas no ano (C1/C2/C3)": "17/475/81",
+    "Horas ligado (C1/C2/C3)": "18/4614/8529"
+   }
+  ]
+ },
+ "custo_partidas": [
+  {
+   "Penalidade por partida (kWh)": 0.001,
+   "Consumo D (MWh/ano)": 3412.543680630265,
+   "Partidas/ano C1": 238,
+   "Partidas/ano C2": 499,
+   "Partidas/ano C3": 90,
+   "Partidas/ano total": 827
+  },
+  {
+   "Penalidade por partida (kWh)": 5.0,
+   "Consumo D (MWh/ano)": 3413.0733255631317,
+   "Partidas/ano C1": 64,
+   "Partidas/ano C2": 354,
+   "Partidas/ano C3": 4,
+   "Partidas/ano total": 422
+  },
+  {
+   "Penalidade por partida (kWh)": 20.0,
+   "Consumo D (MWh/ano)": 3414.1433128427825,
+   "Partidas/ano C1": 34,
+   "Partidas/ano C2": 303,
+   "Partidas/ano C3": 1,
+   "Partidas/ano total": 338
+  },
+  {
+   "Penalidade por partida (kWh)": 50.0,
+   "Consumo D (MWh/ano)": 3414.4955063995435,
+   "Partidas/ano C1": 26,
+   "Partidas/ano C2": 298,
+   "Partidas/ano C3": 1,
+   "Partidas/ano total": 325
+  },
+  {
+   "Penalidade por partida (kWh)": 100.0,
+   "Consumo D (MWh/ano)": 3414.5470206159875,
+   "Partidas/ano C1": 25,
+   "Partidas/ano C2": 298,
+   "Partidas/ano C3": 1,
+   "Partidas/ano total": 324
+  }
+ ],
+ "tempo_execucao_s": 101.63535714149475
+}
