@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "CAG – abrir o programa",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/cag_desktop/CAG.py",
+            "cwd": "${workspaceFolder}/cag_desktop",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Script de referência (cag_otimizacao.py)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/cag_otimizacao.py",
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/cag_desktop/.venv/Scripts/python.exe",
+            "console": "integratedTerminal"
+        }
+    ]
+}

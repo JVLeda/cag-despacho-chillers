@@ -1,0 +1,7 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/cag_desktop/.venv/Scripts/python.exe",
+    "python.testing.pytestEnabled": true,
+    "python.testing.cwd": "${workspaceFolder}/cag_desktop",
+    "python.testing.pytestArgs": ["tests"],
+    "files.exclude": { "**/__pycache__": true, "**/.pytest_cache": true }
+}
