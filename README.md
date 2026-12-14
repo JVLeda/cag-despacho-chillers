@@ -13,43 +13,53 @@ do ano:
 
 ## Conteúdo
 
-- `cag_otimizacao.py`: script de referência. Faz todas as análises e gera `resultados/`.
-- `Dados_CAG_8760h_Completo.xlsx`: planilha de dados (curvas COP e perfil horário).
-- `resultados/`: saída do script (resumo.json, Excel e as 10 figuras).
-- `relatorio/`: relatório técnico (PDF e LaTeX).
-- `cag_desktop/`: programa com interface gráfica, que simula e mostra os gráficos em tempo real.
+- `cag_otimizacao.py`: código-fonte comentado do trabalho. Faz todas as análises e gera `resultados/`.
+- `Dados_CAG_8760h_Completo.xlsx`: planilha do docente (curvas COP e perfil horário).
+- `resultados/`: saídas do código (Resultados_CAG.xlsx, as 10 figuras e resumo.json).
+- `relatorio/`: relatório técnico em PDF e o fonte LaTeX (compilar com XeLaTeX).
+- `cag_desktop/`: programa com interface gráfica. Refaz as análises, mostra os gráficos em tempo real
+  e exporta Excel, CSV, JSON e figuras.
 
-## Baixar o programa pronto (Windows)
+## Como rodar no VS Code
 
-Baixe o arquivo **CAG_Despacho_Chillers_Windows.zip** em
-[Releases › v1.0](https://github.com/JVLeda/cag-despacho-chillers/releases/tag/v1.0) e extraia a pasta.
-Depois abra `CAG\CAG.exe`; não precisa instalar Python.
+Requer [Python 3.13](https://www.python.org/downloads/) (3.11 ou mais novo) e a extensão Python do VS Code.
 
-Os prints da apresentação (temas claro e escuro) estão em [capturas_apresentacao/](capturas_apresentacao).
+1. Abra esta pasta no VS Code (*Arquivo › Abrir pasta*).
+2. Aperte **F5** e escolha **"CAG – abrir o programa"**.
+3. Na primeira vez, o programa cria sozinho o ambiente `cag_desktop\.venv` e instala as
+   bibliotecas. Isso leva alguns minutos e o andamento aparece no terminal. Das próximas
+   vezes, ele abre direto.
 
-## Como rodar o programa com interface (código-fonte)
+Para rodar o script do trabalho, aperte **F5** e escolha **"Script de referência
+(cag_otimizacao.py)"**. Essa opção usa o mesmo ambiente, então abra o programa uma vez antes.
 
-Requer Windows e [Python 3.13](https://www.python.org/downloads/).
-
-```powershell
-cd cag_desktop
-py -3.13 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe CAG.py
-```
-
-No VS Code, abra a pasta `cag_desktop` e aperte **F5**. Mais detalhes em
-[cag_desktop/LEIA-ME.md](cag_desktop/LEIA-ME.md).
-
-## Como rodar o script de referência
+Sem o VS Code, rode no terminal, de dentro desta pasta:
 
 ```powershell
-cag_desktop\.venv\Scripts\python.exe cag_otimizacao.py
+py -3.13 cag_desktop\CAG.py
 ```
+
+## Usando o programa
+
+1. **Simulação**: clique em **Iniciar simulação**. Os gráficos crescem dia a dia. Use
+   **Acompanhar** para ver todas as estratégias ou só uma.
+2. **Resultados**: tabela anual, consumo mensal e verificação das restrições
+   (PLR ≥ 20 % e no máximo 2 partidas por dia).
+3. **Parâmetros**: altere tarifas, PLR mínimo, partidas por dia ou as curvas dos chillers e
+   simule de novo. Também é por aqui que se carrega outra planilha.
+4. **Exportar**: Excel, CSV, JSON e as 10 figuras. **☾/☀** alterna o tema; **📷 Print** salva
+   um print da janela.
+
+## Executável para Windows
+
+Sem Python: baixe `CAG_Despacho_Chillers_Windows.zip` em
+[Releases › v1.0](https://github.com/JVLeda/cag-despacho-chillers/releases/tag/v1.0), extraia a pasta e abra
+`CAG\CAG.exe`.
 
 ## Testes
 
-Os resultados do programa são conferidos contra `resultados/resumo.json`, com tolerância de 0,01 %:
+Os resultados do programa são conferidos contra `resultados/resumo.json`, com tolerância de 0,01 %.
+No repositório completo, rode:
 
 ```powershell
 cd cag_desktop
