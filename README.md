@@ -19,7 +19,15 @@ do ano:
 - `relatorio/`: relatório técnico (PDF e LaTeX).
 - `cag_desktop/`: programa com interface gráfica, que simula e mostra os gráficos em tempo real.
 
-## Como rodar o programa com interface
+## Baixar o programa pronto (Windows)
+
+Baixe o arquivo **CAG_Despacho_Chillers_Windows.zip** em
+[Releases › v1.0](https://github.com/JVLeda/cag-despacho-chillers/releases/tag/v1.0) e extraia a pasta.
+Depois abra `CAG\CAG.exe`; não precisa instalar Python.
+
+Os prints da apresentação (temas claro e escuro) estão em [capturas_apresentacao/](capturas_apresentacao).
+
+## Como rodar o programa com interface (código-fonte)
 
 Requer Windows e [Python 3.13](https://www.python.org/downloads/).
 
