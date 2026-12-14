@@ -48,7 +48,9 @@ class TelaResultados(QWidget):
         self.abas = None
 
     def mostra(self, R):
+        aba = 0
         if self.abas is not None:
+            aba = self.abas.currentIndex()
             self.abas.deleteLater()
         self.vazio.hide()
         ctx = R.ctx
@@ -108,3 +110,4 @@ class TelaResultados(QWidget):
         rodape = QLabel(f"Simulação completa em {br(R.tempo_s, 1)} s   ")
         rodape.setObjectName("cardSub")
         self.abas.setCornerWidget(rodape)
+        self.abas.setCurrentIndex(aba)

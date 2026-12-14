@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
 Tela "Simulação": indicadores e 4 gráficos que crescem enquanto a simulação anda.
 
@@ -10,19 +10,25 @@ trava mesmo com centenas de eventos por segundo.
   (b) consumo mensal (barras crescendo)
   (c) COP do sistema – média diária
   (d) CUSUM da energia evitada pela D (fase 2)
+
+O seletor "Acompanhar" mostra todas as estratégias juntas ou uma de cada vez;
+os indicadores do topo passam a falar da estratégia escolhida.
 """
 
 import numpy as np
 import pyqtgraph as pg
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QColor, QFont
-from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QButtonGroup, QGridLayout, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
+from cag import NOMES
 from cag.figuras import COR, MESES
+from . import tema
 from .widgets import KPI, Card, br, reais
 
-pg.setConfigOptions(antialias=True, background="w", foreground="#5b6478")
+pg.setConfigOptions(antialias=True)
 CHAVES = ("A", "B", "C", "Dtr", "D")
+OPCOES = ("Todas", "A", "B", "C", "D")
 
 
 def _pen(cor, w=2.0, tracejado=False):
@@ -34,7 +40,6 @@ def _pen(cor, w=2.0, tracejado=False):
 
 def novo_plot(rot_x="", rot_y="", legenda=False):
     pw = pg.PlotWidget()
-    pw.setBackground("w")
     pw.setMenuEnabled(False)
     pw.setMouseEnabled(x=False, y=False)
     pi = pw.getPlotItem()
@@ -42,18 +47,16 @@ def novo_plot(rot_x="", rot_y="", legenda=False):
     pi.showGrid(x=True, y=True, alpha=0.12)
     fonte = QFont("Segoe UI", 8)
     for nome in ("left", "bottom"):
-        ax = pi.getAxis(nome)
-        ax.setPen(pg.mkPen("#c9d0dc"))
-        ax.setTextPen(pg.mkPen("#5b6478"))
-        ax.setTickFont(fonte)
+        pi.getAxis(nome).setTickFont(fonte)
+        pi.getAxis(nome).enableAutoSIPrefix(False)
     if rot_x:
-        pi.setLabel("bottom", rot_x, color="#5b6478", size="8pt")
+        pi.setLabel("bottom", rot_x, size="8pt")
     if rot_y:
-        pi.setLabel("left", rot_y, color="#5b6478", size="8pt")
+        pi.setLabel("left", rot_y, size="8pt")
     if legenda:
-        pi.addLegend(offset=(8, 4), labelTextColor="#3a4459", labelTextSize="8pt",
-                     brush=pg.mkBrush(255, 255, 255, 215), pen=pg.mkPen("#e3e7ee"))
+        pi.addLegend(offset=(8, 4), labelTextSize="8pt")
     pw.setMinimumHeight(220)
+    tema.registra_plot(pw)          # cores do tema claro/escuro
     return pw
 
 
@@ -61,6 +64,7 @@ class TelaAoVivo(QWidget):
     def __init__(self):
         super().__init__()
         self.ativo = False
+        self.sel = "Todas"
         lay = QVBoxLayout(self)
         lay.setContentsMargins(20, 16, 20, 16)
         lay.setSpacing(14)
@@ -76,16 +80,35 @@ class TelaAoVivo(QWidget):
             kl.addWidget(k, 1)
         lay.addLayout(kl)
 
-        # ---- legenda única de cores ------------------------------------------
-        leg = QHBoxLayout()
-        leg.setSpacing(18)
-        for k, txt in (("A", "A – Sequencial"), ("B", "B – Igualitária"), ("C", "C – Proporcional"),
-                       ("D", "D – Otimizada (Nelder–Mead + programação dinâmica)")):
-            leg.addWidget(QLabel(f"<span style='color:{COR[k]}; font-size:14pt;'>●</span>&nbsp;{txt}"))
-        leg.addWidget(QLabel(f"<span style='color:{COR['D']}; font-size:11pt;'>╌╌</span>&nbsp;D tempo real "
-                             f"(prévia da fase 1)"))
-        leg.addStretch(1)
-        lay.addLayout(leg)
+        # ---- seletor "Acompanhar" + legenda de cores -----------------------
+        sl = QHBoxLayout()
+        sl.setSpacing(8)
+        r = QLabel("Acompanhar:")
+        r.setObjectName("filtroRotulo")
+        sl.addWidget(r)
+        self.grupo = QButtonGroup(self)
+        self.grupo.setExclusive(True)
+        self.botoes = {}
+        for op in OPCOES:
+            b = QPushButton(("●  " if op != "Todas" else "") + (NOMES[op] if op != "Todas" else "Todas"))
+            b.setObjectName("filtro")
+            b.setCheckable(True)
+            b.setCursor(Qt.PointingHandCursor)
+            if op != "Todas":
+                b.setStyleSheet(f"QPushButton#filtro {{ color: {COR[op]}; }}")
+            b.clicked.connect(lambda _=False, op=op: self.acompanha(op))
+            self.grupo.addButton(b)
+            self.botoes[op] = b
+            sl.addWidget(b)
+            if op == "Todas":
+                b.setChecked(True)
+        sl.addSpacing(16)
+        self.l_dtr = QLabel(f"<span style='color:{COR['D']}; font-size:11pt;'>╌╌</span>&nbsp;D tempo real "
+                            f"(prévia da fase 1)")
+        self.l_dtr.setObjectName("filtroRotulo")
+        sl.addWidget(self.l_dtr)
+        sl.addStretch(1)
+        lay.addLayout(sl)
 
         # ---- gráficos 2 × 2 ----------------------------------------------
         g = QGridLayout()
@@ -107,6 +130,7 @@ class TelaAoVivo(QWidget):
             g.setColumnStretch(r, 1)
         lay.addLayout(g, 1)
         self._monta_itens()
+        tema.ao_trocar(self._cor_texto)
 
         self.timer = QTimer(self)
         self.timer.setInterval(40)
@@ -129,8 +153,8 @@ class TelaAoVivo(QWidget):
             pw.setXRange(0, 366, padding=0)
         self.p_cop.setYRange(4.5, 7.0)
         self.b_mes = {}
-        for j, k in enumerate("ABCD"):
-            b = pg.BarGraphItem(x=np.arange(1, 13) + (j - 1.5) * 0.2, height=np.zeros(12), width=0.18,
+        for k in "ABCD":
+            b = pg.BarGraphItem(x=np.arange(1, 13), height=np.zeros(12), width=0.18,
                                 brush=pg.mkBrush(COR[k]), pen=pg.mkPen(None))
             self.p_mes.addItem(b)
             self.b_mes[k] = b
@@ -143,9 +167,49 @@ class TelaAoVivo(QWidget):
         self.p_cusum.addItem(pg.FillBetweenItem(self.c_cusum, self.c_zero, brush=pg.mkBrush(cor)))
         self.p_cusum.setXRange(0, 366, padding=0)
         self.p_cusum.setYRange(0, 1, padding=0)
-        self.t_cusum = pg.TextItem("", color="#12305c", anchor=(1, 1))
+        self.t_cusum = pg.TextItem("", anchor=(1, 1))
         self.t_cusum.setFont(QFont("Segoe UI", 11, QFont.Bold))
         self.p_cusum.addItem(self.t_cusum)
+        self._cor_texto()
+        self._aplica_selecao()
+
+    def _cor_texto(self):
+        self.t_cusum.setColor(tema.cor("#12305c"))
+
+    # ------------------------------------------------------------------
+    def acompanha(self, op):
+        """Mostra todas as estratégias ou só uma (gráficos e indicadores)."""
+        self.sel = op
+        self.botoes[op].setChecked(True)
+        self._aplica_selecao()
+        self.sujo = True
+        self._redesenha()
+
+    def _visivel(self, k):
+        if self.sel == "Todas":
+            return True
+        return k == self.sel or (k == "Dtr" and self.sel == "D")
+
+    def _aplica_selecao(self):
+        for k in CHAVES:
+            self.c_acum[k].setVisible(self._visivel(k))
+            self.c_cop[k].setVisible(self._visivel(k))
+        for j, k in enumerate("ABCD"):
+            vis = self._visivel(k)
+            self.b_mes[k].setVisible(vis)
+            if self.sel == "Todas":
+                self.b_mes[k].setOpts(x=np.arange(1, 13) + (j - 1.5) * 0.2, width=0.18)
+            else:
+                self.b_mes[k].setOpts(x=np.arange(1, 13), width=0.6)
+        self.l_dtr.setVisible(self.sel in ("Todas", "D"))
+        e = "D" if self.sel == "Todas" else self.sel
+        self.k_energia.rot.setText(f"Consumo elétrico acumulado – Estratégia {e}")
+        self.k_energia.define_cor(COR[e])
+        rot = "da Estratégia " + e if self.sel != "Todas" else "de D"
+        self.k_econ.rot.setText(f"Economia de energia {rot} vs. A")
+        self.k_reais.rot.setText(f"Economia financeira {rot} vs. A")
+        if self.ativo:
+            self._kpis()
 
     # ------------------------------------------------------------------
     def prepara(self, ctx, ev):
@@ -237,20 +301,31 @@ class TelaAoVivo(QWidget):
         self._kpis()
 
     def _kpis(self):
+        """Indicadores da estratégia acompanhada (D quando 'Todas')."""
         h1, h2 = self.h1, self.h2
-        if h2 > 0:
-            h, kd, rot = h2, "D", "D – programação dinâmica"
-        elif h1 > 0:
-            h, kd, rot = h1, "Dtr", "prévia: D tempo real"
+        e = "D" if self.sel == "Todas" else self.sel
+        if e == "D":
+            if h2 > 0:
+                h, k, rot = h2, "D", "D – programação dinâmica"
+            elif h1 > 0:
+                h, k, rot = h1, "Dtr", "prévia: D tempo real"
+            else:
+                return
         else:
-            return
+            if h1 <= 0:
+                return
+            h, k, rot = h1, e, NOMES[e]
         eA = self.Wt["A"][:h].sum() / 1000
-        eD = self.Wt[kd][:h].sum() / 1000
+        eX = self.Wt[k][:h].sum() / 1000
         cA = (self.Wt["A"][:h] * self.tarifa[:h]).sum()
-        cD = (self.Wt[kd][:h] * self.tarifa[:h]).sum()
-        self.k_energia.define(f"{br(eD, 1)} MWh", f"{rot} · A: {br(eA, 1)} MWh")
-        pct = 100 * (eA - eD) / eA if eA else 0
-        self.k_econ.define(f"{br(pct, 2)} %", f"{br(eA - eD, 1)} MWh evitados no período")
-        pc = 100 * (cA - cD) / cA if cA else 0
-        self.k_reais.define(reais(cA - cD), f"{br(pc, 2)} % do custo da Sequencial")
+        cX = (self.Wt[k][:h] * self.tarifa[:h]).sum()
+        self.k_energia.define(f"{br(eX, 1)} MWh", f"{rot} · A: {br(eA, 1)} MWh")
+        if e == "A":
+            self.k_econ.define("referência", "A Sequencial é a base de comparação")
+            self.k_reais.define(reais(cA), "custo acumulado da Sequencial")
+        else:
+            pct = 100 * (eA - eX) / eA if eA else 0
+            self.k_econ.define(f"{br(pct, 2)} %", f"{br(eA - eX, 1)} MWh evitados no período")
+            pc = 100 * (cA - cX) / cA if cA else 0
+            self.k_reais.define(reais(cA - cX), f"{br(pc, 2)} % do custo da Sequencial")
         self.k_data.define(self.datas[h - 1], self.fase_txt)

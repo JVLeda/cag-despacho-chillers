@@ -41,9 +41,8 @@ def main():
     app = QApplication(sys.argv)
     app.setApplicationName("CAG – Despacho Ótimo")
     app.setFont(QFont("Segoe UI", 10))
-    qss = Path(__file__).with_name("tema.qss")
-    if qss.exists():
-        app.setStyleSheet(qss.read_text(encoding="utf-8"))
+    from app import tema
+    tema.aplica(app, tema.salvo())          # claro ou escuro (última escolha)
     icone = Path(__file__).with_name("icone.ico")
     if icone.exists():
         app.setWindowIcon(QIcon(str(icone)))

@@ -57,8 +57,8 @@ def estiliza_plot(pw):
         ax = pi.getAxis(nome)
         ax.setPen(pg.mkPen(cor("#c9d0dc")))
         ax.setTextPen(pg.mkPen(cor("#5b6478")))
-        if ax.label is not None:
-            ax.label.setDefaultTextColor(pg.mkColor(cor("#5b6478")))
+        if ax.labelText:
+            ax.setLabel(ax.labelText, color=cor("#5b6478"), size="8pt")
     leg = pi.legend
     if leg is not None:
         leg.setBrush(pg.mkBrush(cor("#ffffff")))

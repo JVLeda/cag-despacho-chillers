@@ -5,13 +5,14 @@ iniciar, pausar, cancelar, velocidade, exportar) e barra de progresso."""
 from pathlib import Path
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QButtonGroup, QFileDialog, QFrame, QHBoxLayout, QInputDialog, QLabel, QMainWindow,
+from PySide6.QtWidgets import (QApplication, QButtonGroup, QFileDialog, QFrame, QHBoxLayout, QInputDialog, QLabel, QMainWindow,
                                QMenu, QMessageBox, QProgressBar, QPushButton, QSlider, QStackedWidget, QToolButton,
                                QVBoxLayout, QWidget)
 
 from cag import exportar, otimizador_numba
 from cag.contexto import Contexto
 from cag.dados import ErroPlanilha, ler_planilha
+from . import tema
 from .tela_ao_vivo import TelaAoVivo
 from .tela_parametros import TelaParametros
 from .tela_resultados import TelaResultados
@@ -136,9 +137,10 @@ class Janela(QMainWindow):
         self.b_cancelar = QPushButton("■  Cancelar")
         self.b_cancelar.setObjectName("perigo")
         self.b_cancelar.clicked.connect(self.cancelar)
-        for b in (self.b_carregar, self.b_iniciar, self.b_pausar, self.b_cancelar):
+        for b in (self.b_iniciar, self.b_pausar, self.b_cancelar):
             b.setCursor(Qt.PointingHandCursor)
             h.addWidget(b)
+        self.b_carregar.hide()     # a planilha é trocada pela tela Parâmetros
         h.addSpacing(10)
         vel = QVBoxLayout()
         vel.setSpacing(2)
@@ -165,6 +167,16 @@ class Janela(QMainWindow):
         m.addAction("Todas as figuras (PNG/SVG/PDF)…", lambda: self.exporta("figuras"))
         self.b_exportar.setMenu(m)
         h.addWidget(self.b_exportar)
+        self.b_print = QPushButton("📷  Print")
+        self.b_print.setToolTip("Salva um print da janela inteira (PNG) na pasta Imagens\\CAG_capturas")
+        self.b_print.clicked.connect(self.capturar_tela)
+        self.b_tema = QPushButton()
+        self.b_tema.setToolTip("Alternar entre tema claro e escuro")
+        self.b_tema.clicked.connect(self.alterna_tema)
+        for b in (self.b_print, self.b_tema):
+            b.setCursor(Qt.PointingHandCursor)
+            h.addWidget(b)
+        self._rotulo_tema()
         v.addLayout(h)
 
         p = QHBoxLayout()
@@ -183,6 +195,36 @@ class Janela(QMainWindow):
         v.addLayout(p)
         self._velocidade(self.s_vel.value())
         return f
+
+    # ------------------------------------------------------------- tema e prints
+    def _rotulo_tema(self):
+        self.b_tema.setText("☀  Claro" if tema.atual() == "escuro" else "☾  Escuro")
+
+    def alterna_tema(self):
+        tema.aplica(QApplication.instance(), "claro" if tema.atual() == "escuro" else "escuro")
+        self._rotulo_tema()
+        if self.R is not None:
+            self.t_res.mostra(self.R)          # recria as tabelas com as cores novas
+
+    def captura(self, arquivo, escala=2.0):
+        """Print da janela inteira em alta resolução (escala × a resolução da tela)."""
+        from PySide6.QtGui import QPixmap
+        img = QPixmap(self.size() * escala)
+        img.setDevicePixelRatio(escala)
+        img.fill(Qt.transparent)
+        self.render(img)
+        img.save(str(arquivo))
+        return arquivo
+
+    def capturar_tela(self):
+        from datetime import datetime
+        from PySide6.QtCore import QStandardPaths
+        pasta = Path(QStandardPaths.writableLocation(QStandardPaths.PicturesLocation)) / "CAG_capturas"
+        pasta.mkdir(parents=True, exist_ok=True)
+        nome = PAGINAS[self.pilha.currentIndex()][1].lower().replace("ç", "c").replace("ã", "a")
+        arq = pasta / f"{datetime.now():%Y%m%d_%H%M%S}_{nome}.png"
+        self.captura(arq)
+        self.statusBar().showMessage(f"Print salvo em {arq}", 8000)
 
     def vai_para(self, i):
         self.pilha.setCurrentIndex(i)

@@ -36,6 +36,16 @@ Outra planilha no mesmo formato pode ser aberta pelo botão **Carregar planilha*
    podem ser alterados; basta clicar em **Iniciar simulação** de novo.
 4. **Exportar** – Excel completo, CSV, JSON e as 10 figuras do relatório (PNG/SVG/PDF).
 
+Outros recursos:
+
+- **Acompanhar** (tela Simulação): mostra todas as estratégias juntas ou só uma
+  (A, B, C ou D). Os gráficos e os indicadores do topo passam a falar da estratégia escolhida.
+- **☾ Escuro / ☀ Claro**: alterna o tema. A escolha fica salva para a próxima vez.
+- **📷 Print**: salva um print da janela inteira, em resolução dobrada, na pasta
+  *Imagens\CAG_capturas*.
+- `python ferramentas/gera_prints.py` gera sozinho todos os prints da apresentação
+  (temas claro e escuro) na pasta `capturas_apresentacao`.
+
 A rodada completa leva cerca de 1 minuto: as fases 1–2 são animadas; as análises
 seguintes (linha de base, validação do Nelder–Mead, sensibilidade, normalização)
 aparecem na barra de progresso.
